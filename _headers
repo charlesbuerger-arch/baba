@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: frame-ancestors *
+  Referrer-Policy: no-referrer-when-downgrade
+
+/Story.mp3
+  Content-Type: audio/mpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#090605" />
+  <title>FOREST TALES: Baba Lion &amp; Little Lion</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Literary Serif & Telemetry Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CIRCADIAN OLED & TACTILE 3D COTTON-RAG PAGE-CURL ARCHITECTURE
+       ========================================================================== */
+    :root {
+      --ambient-void: #060404;
+      --bronze-hairline: rgba(184, 137, 74, 0.28);
+      --bronze-text: #c2935b;
+      --ruby-coal: #C82829;
+      --emerald-wake: #2E8B57;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--ambient-void);
+      color: #F2CF97;
+      overflow: hidden;
+      font-family: 'Newsreader', 'Crimson Pro', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-story {
+      font-family: 'Newsreader', 'Crimson Pro', Georgia, serif;
+    }
+
+    .font-mono-hud {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Desktop Centered Mobile Shell vs Edge-to-Edge Mobile Viewport */
+    #app-viewport {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #120b08 0%, #060404 75%);
+    }
+
+    #book-shell {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #120C09;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+
+    @media (min-width: 500px) {
+      #book-shell {
+        width: 100%;
+        max-width: 440px;
+        height: 96dvh;
+        max-height: 940px;
+        aspect-ratio: 9 / 19.5;
+        border-radius: 34px;
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.92),
+          0 0 0 1px rgba(184, 137, 74, 0.22),
+          inset 0 0 24px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    /* 3D Page Planes & 650ms Cotton-Rag Easing */
+    .spread-plane {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0% 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    /* Outgoing page curling forward around left spine */
+    .curl-forward-out {
+      z-index: 30;
+      animation: pageCurlForwardOut 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards;
+    }
+
+    /* Incoming page settling underneath forward curl */
+    .curl-forward-in {
+      z-index: 20;
+      animation: pageCurlForwardIn 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards;
+    }
+
+    /* Previous page curling back down from left spine */
+    .curl-backward-in {
+      z-index: 30;
+      animation: pageCurlBackwardIn 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards;
+    }
+
+    .curl-backward-out {
+      z-index: 20;
+      animation: pageCurlBackwardOut 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards;
+    }
+
+    @keyframes pageCurlForwardOut {
+      0% {
+        transform: rotateY(0deg) translateZ(0px);
+        filter: brightness(1);
+      }
+      32% {
+        filter: brightness(0.92);
+      }
+      89% {
+        opacity: 0.96;
+      }
+      100% {
+        transform: rotateY(-108deg) translateZ(2px);
+        opacity: 0;
+        filter: brightness(0.55);
+      }
+    }
+
+    @keyframes pageCurlForwardIn {
+      0% {
+        transform: scale(0.992);
+        filter: brightness(0.62);
+      }
+      100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes pageCurlBackwardIn {
+      0% {
+        transform: rotateY(-105deg) translateZ(2px);
+        opacity: 0.35;
+        filter: brightness(0.6);
+      }
+      100% {
+        transform: rotateY(0deg) translateZ(0px);
+        opacity: 1;
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes pageCurlBackwardOut {
+      0% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+      100% {
+        transform: scale(0.992);
+        filter: brightness(0.68);
+      }
+    }
+
+    /* Traveling Spine Crease Shadow across Incoming Spread */
+    #spine-shadow-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(5, 3, 2, 0.86) 0%,
+        rgba(9, 5, 4, 0.48) 16%,
+        rgba(12, 7, 5, 0.14) 42%,
+        rgba(0, 0, 0, 0) 72%
+      );
+    }
+
+    .spine-shadow-active {
+      animation: spineCreaseSweep 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards;
+    }
+
+    @keyframes spineCreaseSweep {
+      0% {
+        opacity: 0.15;
+        transform: translateX(40%);
+      }
+      32% {
+        opacity: 0.88;
+      }
+      88% {
+        opacity: 0.25;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-25%);
+      }
+    }
+
+    /* Book Gutter Crease Permanently Along Left Margin */
+    .book-spine-gutter {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 22px;
+      z-index: 26;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(4, 2, 2, 0.72) 0%,
+        rgba(24, 15, 10, 0.24) 45%,
+        rgba(196, 146, 82, 0.05) 75%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    /* Cold-Pressed 300gsm Cotton Rag Watercolor Paper Grain Overlay */
+    .cotton-paper-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      pointer-events: none;
+      opacity: 0.095;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+    }
+
+    /* Slow 0.12 Hz (8.33s cycle) Breathing Ruby Lantern & Sleep Respiration Pulse */
+    @keyframes rubyBreath {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.97);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    .ruby-lantern-breath {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rubyBreath 8.33s ease-in-out infinite;
+    }
+
+    @keyframes starTwinkleSlow {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50% { opacity: 0.98; transform: scale(1.06); }
+    }
+
+    .turquoise-star-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkleSlow 7.5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar Hiding inside Vellum Card for dense spreads */
+    .vellum-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      user-select: text;
+    }
+    .vellum-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Top 72% / Bottom 28% Locked Optical Portrait Grid */
+    .illustration-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 73.5%;
+      overflow: hidden;
+    }
+
+    .vellum-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 29.5%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--bronze-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 11px;
+      padding-left: 20px;
+      padding-right: 18px;
+      padding-bottom: calc(44px + var(--safe-bottom));
+      z-index: 25;
+      box-shadow: 0 -14px 32px rgba(5, 3, 2, 0.65);
+      transition: background-color 400ms ease, color 400ms ease;
+    }
+
+    /* Whisper HUD Dock at Safe-Area Bottom */
+    #whisper-hud {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding-bottom: calc(6px + var(--safe-bottom));
+      padding-top: 5px;
+      padding-left: 12px;
+      padding-right: 12px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: linear-gradient(to top, rgba(7, 4, 3, 0.92) 0%, rgba(7, 4, 3, 0.45) 75%, rgba(7, 4, 3, 0) 100%);
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: rgba(214, 164, 104, 0.78);
+      background: rgba(24, 15, 11, 0.62);
+      border: 1px solid rgba(184, 137, 74, 0.18);
+      transition: all 180ms ease;
+      cursor: pointer;
+    }
+
+    .hud-btn:hover, .hud-btn:active {
+      color: #F2CF97;
+      border-color: rgba(214, 164, 104, 0.42);
+      background: rgba(38, 23, 16, 0.85);
+    }
+
+    .hud-btn.active-pill {
+      color: #F2CF97;
+      background: rgba(145, 42, 36, 0.36);
+      border-color: rgba(200, 40, 41, 0.55);
+    }
+
+    /* Act III Progressive 1800K Ember Veil (up to 35% dim across Spreads 19-24) */
+    #act3-ember-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 40%, rgba(16, 7, 5, 0.55), rgba(6, 3, 2, 0.96));
+      opacity: 0;
+      transition: opacity 900ms ease;
+    }
+
+    /* Caregiver Drawer & Night-Watch Modal */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 3, 2, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .caregiver-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 86%;
+      overflow-y: auto;
+      background: #130C09;
+      border-top: 1px solid rgba(184, 137, 74, 0.35);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+      transform: translateY(104%);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      color: #E7BC7F;
+    }
+    .drawer-backdrop.open .caregiver-sheet {
+      transform: translateY(0%);
+    }
+
+    /* Toast Notification (Replaces alert()) */
+    #gentle-toast {
+      position: absolute;
+      top: calc(14px + var(--safe-top));
+      left: 16px;
+      right: 16px;
+      z-index: 90;
+      background: rgba(20, 12, 9, 0.94);
+      border: 1px solid rgba(196, 146, 82, 0.38);
+      color: #ECC286;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      transform: translateY(-24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 260ms ease;
+    }
+    #gentle-toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-viewport">
+    <main id="book-shell" aria-label="Forest Tales Interactive Bedtime Flipbook">
+
+      <!-- Hidden HTML5 Audio Element for ./story.mp3 or Caregiver Local MP3 Upload -->
+      <audio id="narration-audio" preload="auto"></audio>
+
+      <!-- Gentle Non-Intrusive Toast Banner -->
+      <div id="gentle-toast" role="status" aria-live="polite"></div>
+
+      <!-- Outgoing / Incoming 3D Spread Stage -->
+      <div id="spread-stage" class="relative w-full h-full">
+        <div id="incoming-plane" class="spread-plane hidden"></div>
+        <div id="active-plane" class="spread-plane"></div>
+      </div>
+
+      <!-- Traveling Spine Crease Shadow & Permanent Book Gutter -->
+      <div id="spine-shadow-overlay"></div>
+      <div class="book-spine-gutter"></div>
+      <div class="cotton-paper-grain"></div>
+
+      <!-- Act III Progressive 1800K Ember Veil (Spreads 19–24 when Auto-Drift ON) -->
+      <div id="act3-ember-veil"></div>
+
+      <!-- Subtle Top Telemetry Pill (Spread • CCT • Sync Clock) -->
+      <div id="top-whisper-bar" class="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pointer-events-none" style="padding-top: calc(10px + var(--safe-top));">
+        <span id="telemetry-badge" class="font-mono-hud text-[10px] tracking-wider px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-800/20 text-amber-300/60">
+          01 / 24 • 2200K
+        </span>
+        <span id="clock-badge" class="font-mono-hud text-[10px] tracking-wider px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-800/20 text-amber-300/60">
+          00:00 / 12:33
+        </span>
+      </div>
+
+      <!-- Invisible One-Thumb Bedside Touch Zones (Left 32% Back, Right 68% Forward) -->
+      <div id="touch-layer" class="absolute left-0 right-0 top-0 z-28" style="height: 73.5%; cursor: pointer;" title="Tap right side to turn forward, left spine to turn back">
+        <!-- Subtle Edge Turn Hints on Spread 01 only -->
+        <div id="cover-tap-prompt" class="absolute bottom-4 right-4 px-3 py-1.5 rounded-full bg-black/50 border border-amber-500/30 text-amber-200/85 text-xs flex items-center gap-1.5 pointer-events-none animate-pulse">
+          <span>Tap page to open</span>
+          <span aria-hidden="true">&rarr;</span>
+        </div>
+      </div>
+
+      <!-- Bottom Safe-Area Whisper HUD Dock -->
+      <nav id="whisper-hud" aria-label="Storybook Bedtime Controls">
+        <div class="flex items-center gap-1">
+          <button id="btn-prev" class="hud-btn" aria-label="Previous Spread" title="Previous Page (Left Arrow)">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="btn-next" class="hud-btn" aria-label="Next Spread" title="Next Page (Right Arrow / Space)">
+            <span id="hud-page-num" class="font-mono-hud text-[10px]">01/24</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <button id="btn-read-along" class="hud-btn" aria-label="Toggle Read-Along Narration">
+          <svg id="icon-play" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          <span id="label-read-along">Read-Along</span>
+        </button>
+
+        <button id="btn-shhh" class="hud-btn active-pill" aria-label="Toggle Brushed Paper Shhh Foley" title="Procedural -24 LUFS Cotton-Rag Shhh Sound">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>Shhh</span>
+        </button>
+
+        <button id="btn-autodrift" class="hud-btn active-pill" aria-label="Toggle Act III Auto-Drift" title="Dims Act III by 35% and enters Ruby Night-Watch at 12:33">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Drift</span>
+        </button>
+
+        <button id="btn-drawer" class="hud-btn" aria-label="Open Caregiver & Lantern Drawer" title="Load Audio, AI Painter & Night-Watch Lantern">
+          <svg class="w-3.5 h-3.5 text-red-400/90" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6l1 3H8l1-3zm-2 5h10l1.5 9.5a2 2 0 0 1-1.97 2.32H7.47a2 2 0 0 1-1.97-2.32L7 7zm3 13h4v2h-4v-2z"/></svg>
+        </button>
+      </nav>
+
+      <!-- ====================================================================
+           CAREGIVER & STUDIO DRAWER (Audio Loader, AI Painter, Co-Reg, Lantern)
+           ==================================================================== -->
+      <div id="caregiver-drawer" class="drawer-backdrop" aria-hidden="true">
+        <div class="caregiver-sheet" role="dialog" aria-label="Caregiver Studio and Bedtime Controls">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-amber-800/25">
+            <div>
+              <h2 class="text-base font-medium text-amber-200">Caregiver Bedtime Studio</h2>
+              <p class="text-xs text-amber-400/65">Audio sync, artwork hot-swap, AI plate painter &amp; OK-to-Wake lantern</p>
+            </div>
+            <button id="btn-close-drawer" class="p-2 rounded-full bg-amber-950/50 border border-amber-700/30 text-amber-200">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Section 1: OK-to-Wake Night Watch Launcher -->
+          <div class="p-3.5 mb-3 rounded-2xl bg-[#1a100c] border border-red-900/40">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-3 h-3 rounded-full bg-[#C82829] shadow-[0_0_10px_#C82829]"></span>
+                <span class="text-sm font-medium text-amber-100">OK-to-Wake Doorway Lantern</span>
+              </div>
+              <button id="btn-open-lantern" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#7a1b1b] hover:bg-[#962121] text-amber-100 border border-red-500/40 transition">
+                Open Night Watch
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-amber-300/75 pt-1">
+              <label for="wake-time-input">Morning Emerald Green Wake Time:</label>
+              <input id="wake-time-input" type="time" value="07:00" class="bg-[#100907] border border-amber-700/40 rounded-lg px-2.5 py-1 text-amber-200 font-mono-hud text-xs" />
+            </div>
+          </div>
+
+          <!-- Section 2: Synced 753s Narration Audio Loader -->
+          <div class="p-3.5 mb-3 rounded-2xl bg-[#19110d] border border-amber-800/25">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-medium text-amber-100">12:33 Synced Audiobook Track</span>
+              <span id="audio-status-pill" class="font-mono-hud text-[10px] px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300/80 border border-amber-700/30">
+                753s Virtual Clock
+              </span>
+            </div>
+            <p class="text-xs text-amber-300/65 mb-2.5">
+              Auto-detects <code class="text-amber-200/90">./story.mp3</code> or load <code class="text-amber-200/90">ElevenLabs_Untitled_document.mp3</code> directly from your phone/computer:
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-900/45 hover:bg-amber-800/55 text-amber-100 border border-amber-600/35 cursor-pointer transition">
+                <span>Load Audio (.mp3)</span>
+                <input id="input-audio-file" type="file" accept="audio/*" class="hidden" />
+              </label>
+              <button id="btn-test-shhh" class="px-3 py-1.5 rounded-xl text-xs bg-amber-950/60 hover:bg-amber-900/50 text-amber-200/90 border border-amber-700/30 transition">
+                Test -24 LUFS "Shhh" Foley
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 3: Artwork Hot-Swap & In-App Gemini Imagen Plate Renderer -->
+          <div class="p-3.5 mb-3 rounded-2xl bg-[#19110d] border border-amber-800/25">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-medium text-amber-100">Spread <span id="drawer-spread-num">01</span> Artwork &amp; AI Painter</span>
+              <span id="art-layer-status" class="font-mono-hud text-[10px] px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300/80 border border-amber-700/30">
+                Candlelit SVG Plate
+              </span>
+            </div>
+            <p class="text-xs text-amber-300/65 mb-2.5">
+              Paint this 9:16 spread live with Imagen 4, copy its Master Prompt, or drop <code class="text-amber-200/90">spread-01.jpg..spread-24.jpg</code> to hot-swap:
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <button id="btn-paint-current" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-950/75 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-600/40 transition flex items-center gap-1.5">
+                <span id="paint-spinner" class="hidden w-3 h-3 border-2 border-emerald-300 border-t-transparent rounded-full animate-spin"></span>
+                <span id="paint-btn-label">Paint Spread Art (AI)</span>
+              </button>
+              <button id="btn-download-plate" class="hidden px-3 py-1.5 rounded-xl text-xs bg-amber-900/50 text-amber-100 border border-amber-600/35">
+                Download PNG
+              </button>
+              <button id="btn-copy-prompt" class="px-3 py-1.5 rounded-xl text-xs bg-amber-950/60 hover:bg-amber-900/60 text-amber-200 border border-amber-700/30 transition">
+                Copy Master Prompt
+              </button>
+              <label class="px-3 py-1.5 rounded-xl text-xs bg-amber-950/60 hover:bg-amber-900/60 text-amber-200 border border-amber-700/30 cursor-pointer transition">
+                <span>Load Art Files</span>
+                <input id="input-art-files" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <details class="text-xs text-amber-300/70">
+              <summary class="cursor-pointer select-none text-amber-300/85 hover:text-amber-200">View Spread Master Prompt &amp; Circadian Telemetry</summary>
+              <div id="drawer-telemetry-line" class="font-mono-hud text-[10.5px] text-amber-400/80 mt-2 mb-1.5"></div>
+              <textarea id="drawer-prompt-box" readonly rows="4" class="w-full mt-1 p-2 rounded-lg bg-[#0d0806] border border-amber-800/30 text-[11px] text-amber-200/85 font-mono-hud leading-relaxed"></textarea>
+            </details>
+          </div>
+
+          <!-- Section 4: Quick Jump Spread Grid -->
+          <div class="p-3 rounded-2xl bg-[#160e0b] border border-amber-800/20">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-amber-200/90">Jump to Spread (01–24)</span>
+              <label class="flex items-center gap-1.5 text-xs text-amber-300/75 cursor-pointer">
+                <input id="toggle-coreg-line" type="checkbox" checked class="accent-amber-600" />
+                <span>Show Co-Regulation Whisper</span>
+              </label>
+            </div>
+            <div id="spread-jump-grid" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           FULL-SCREEN OLED OK-TO-WAKE NIGHT WATCH LANTERN (#090605)
+           ==================================================================== -->
+      <section id="night-watch-screen" class="absolute inset-0 z-70 hidden flex-col items-center justify-between px-6 py-10 text-center" style="background-color: #090605; z-index: 75; padding-top: calc(28px + var(--safe-top)); padding-bottom: calc(26px + var(--safe-bottom));">
+        <div class="w-full flex items-center justify-between">
+          <span id="nw-clock-readout" class="font-mono-hud text-xs text-amber-500/50">Night Watch • Wake 07:00</span>
+          <button id="btn-exit-lantern" class="px-3 py-1 rounded-full text-xs bg-[#170e0b] border border-amber-800/25 text-amber-400/70 hover:text-amber-200">
+            Return to Book
+          </button>
+        </div>
+
+        <!-- Faceted Brass-and-Glass Doorway Lantern SVG -->
+        <div class="flex flex-col items-center justify-center my-auto">
+          <div class="relative w-56 h-72 flex items-center justify-center">
+            <svg viewBox="0 0 240 300" class="w-full h-full overflow-visible">
+              <defs>
+                <radialGradient id="nw-ruby-halo" cx="50%" cy="52%" r="50%">
+                  <stop id="nw-stop-core" offset="0%" stop-color="#C82829" stop-opacity="0.72" />
+                  <stop id="nw-stop-mid" offset="48%" stop-color="#C82829" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#090605" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Soft Breathing H-K Jewel Halo -->
+              <circle cx="120" cy="160" r="122" fill="url(#nw-ruby-halo)" class="ruby-lantern-breath" />
+              <!-- Brass Hanging Ring & Dome Cap -->
+              <circle cx="120" cy="48" r="14" fill="none" stroke="#6E4E2E" stroke-width="4" />
+              <path d="M84 86 L120 58 L156 86 Z" fill="#4B331D" stroke="#7A5734" stroke-width="1.5" />
+              <rect x="76" y="86" width="88" height="8" rx="3" fill="#5D4024" />
+              <!-- Faceted Hexagonal Glass Panes -->
+              <polygon id="nw-glass-body" points="82,94 158,94 168,214 72,214" fill="#3B0B0C" stroke="#785432" stroke-width="2" />
+              <line x1="104" y1="94" x2="98" y2="214" stroke="#614226" stroke-width="1.5" opacity="0.75" />
+              <line x1="136" y1="94" x2="142" y2="214" stroke="#614226" stroke-width="1.5" opacity="0.75" />
+              <!-- Glowing Single-Coal Ember / Morning Emerald Core -->
+              <ellipse id="nw-lantern-coal" cx="120" cy="172" rx="26" ry="34" fill="#C82829" class="ruby-lantern-breath" />
+              <ellipse id="nw-lantern-inner" cx="120" cy="175" rx="12" ry="16" fill="#E85D4A" opacity="0.82" class="ruby-lantern-breath" />
+              <!-- Brass Base & Low Cedar Stool -->
+              <rect x="66" y="214" width="108" height="12" rx="4" fill="#543920" stroke="#7A5734" stroke-width="1.2" />
+              <rect x="52" y="228" width="136" height="10" rx="4" fill="#24140E" />
+            </svg>
+          </div>
+
+          <p id="nw-status-heading" class="font-serif-story text-xl text-[#D8955B] mt-2 tracking-wide">
+            Red means every bed in the den is resting.
+          </p>
+          <p id="nw-status-sub" class="font-serif-story italic text-sm text-[#9C683E] mt-1.5 max-w-xs">
+            Baba's ledge is resting. The orchard is resting. Your cozy nest is resting.
+          </p>
+        </div>
+
+        <!-- Caregiver Preview Toggle Between Ruby Night & Emerald Morning -->
+        <div class="flex items-center gap-2.5">
+          <button id="btn-preview-ruby" class="px-3.5 py-1.5 rounded-full text-xs bg-[#2B0C0D] text-[#E39A7B] border border-[#C82829]/50">
+            Ruby Night (#C82829)
+          </button>
+          <button id="btn-preview-emerald" class="px-3.5 py-1.5 rounded-full text-xs bg-[#0E2117] text-[#8CD1A8] border border-[#2E8B57]/45">
+            Preview Morning Green (#2E8B57)
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCKED 24-SPREAD MASTER PRODUCTION DATA TABLE
+          Exact Verbatim Manuscript, 753s Audio Map, Circadian Hexes & Prompts
+       ========================================================================== */
+    const GLOBAL_PROMPT_STYLE = "Vertical 9:16 mobile storybook illustration, handcrafted needle-felted merino wool characters inhabiting an Eyvind Earle, Mary Blair, Shaun Tan, and Hayao Miyazaki layered matte gouache, egg-tempera, and 300gsm cold-pressed cotton watercolor world. Upper 68% focal area contains main subjects; lower 32% recedes into quiet dark-value foreground texture for vellum typography card. Visible merino wool fibers catching warm grazing rim light, organic watercolor paper grain, ultra-matte finish, zero 3D CGI plastic shine, zero black comic outlines, zero pure white background.";
+
+    const SPREADS = [
+      {
+        id: 1, cct: 2200, start: 0, end: 2, mEdi: "0.0707 lx",
+        ground: "#120C09", mid: "#2A1B12", rim: "#D89A48", accent: "#C82829",
+        card: "#17100B", ink: "#F2CF97", contrast: "12.7:1",
+        isCover: true,
+        title: "FOREST TALES: Baba Lion & Little Lion",
+        subtitle: "Tap the storybook cover to open...",
+        text: "FOREST TALES: Baba Lion & Little Lion",
+        cue: "Let's open Uncle Oakhart's book together and get cozy.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2200K candlelit chiaroscuro cover. Uncle Oakhart, a grandfatherly cinnamon-brown woodland bear sculpted in fuzzy needle-felted merino wool with a long plush cream-white throat ruff, subtly lower left ear with cream inner tuft, thin matte antique-bronze round wire spectacles with soft 10-o'clock amber catchlights, and a serene closed-lip smile (zero teeth or fangs), wears a chunky forest-green vertical rib-knit shawl-collar cardigan with four turned olive-wood buttons, seated in a distressed cognac-tan leather club armchair. His furry paws gently open a saddle-brown leather hardcover book gold-embossed 'FOREST TALES' beside a small faceted brass doorway lantern glowing dim ruby-red coal (#C82829).`
+      },
+      {
+        id: 2, cct: 2180, start: 2, end: 15, mEdi: "0.0982 lx",
+        ground: "#101713", mid: "#2D2235", rim: "#E09B45", accent: "#175940",
+        card: "#15100D", ink: "#F0CC93", contrast: "12.4:1",
+        text: "High above the whispering orchard, where tall green cypress trees touched the edge of the evening sky, lived Baba Lion and his Little Lion.",
+        cue: "Settle shoulder-to-shoulder beside your child as the orchard opens.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2180K warm twilight. Towering stylized deep velvet-emerald Eyvind Earle cypress trees (#175940) reaching into an apricot-amber and dusky amethyst evening sky above a terraced hillside orchard. Standing side-by-side on a warm sandstone terrace are Baba Lion (golden-ochre needle-felted wool father lion, full burnt-sienna wool mane, soft woven oatmeal-and-cedar cotton cloak) and Little Lion (4-year-old cub at 38% Baba's height, apricot-gold and honey-cream felted wool, ruffled baby mane tuft, oversized round ears) outlined in golden rim light.`
+      },
+      {
+        id: 3, cct: 2150, start: 15, end: 50, mEdi: "0.0729 lx",
+        ground: "#140E0A", mid: "#382115", rim: "#E39A3E", accent: "#C93B2B",
+        card: "#160F0B", ink: "#EFC88E", contrast: "12.0:1",
+        text: "All afternoon and into the golden dusk, their courtyard was full of the best sounds in the world. There was the soft clink of tiny tea glasses on a brass tray. There was the sweet smell of sliced apples, warm flatbread, and wild honey. There were voices laughing, gentle hands ruffling Little Lion's soft mane, and warm laps everywhere he turned.",
+        cue: "Lightly stroke your child's hair once on 'ruffling Little Lion's soft mane.'",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2150K golden candlelit dusk sandstone courtyard. Prominently on a low carved table rests a round hammered antique brass tea tray holding tiny waisted tea glasses filled with glowing ruby-amber tea (#C93B2B), crescent-sliced apples, blistered warm flatbread, and a glazed clay pot of golden wild honey. Behind the tray, Little Lion beams happily as a soft golden felted paw of a pride elder gently ruffles his fuzzy baby mane tuft.`
+      },
+      {
+        id: 4, cct: 2150, start: 50, end: 67, mEdi: "0.0837 lx",
+        ground: "#140D09", mid: "#3B2214", rim: "#E2973B", accent: "#D96B27",
+        card: "#160F0A", ink: "#EFC78C", contrast: "11.9:1",
+        text: "Little Lion loved being right in the middle of his pride. He had fast paws, bright curious eyes, and a brave beating heart that never wanted to miss a single moment.",
+        cue: "Validate curiosity warmly without scolding bedtime energy.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2150K warm amber dusk. Joyful low-angle portrait of Little Lion (fuzzy apricot-gold and honey-cream needle-felted wool cub, ruffled baby mane tuft, oversized round ears, sparkling amber eyes with soft catchlights) mid-trot with one small fast paw lifted above warm terracotta courtyard tiles (#D96B27), encircled by soft warm gouache silhouettes of his lion pride.`
+      },
+      {
+        id: 5, cct: 2100, start: 67, end: 83, mEdi: "0.0869 lx",
+        ground: "#130D18", mid: "#3D213B", rim: "#DF8B38", accent: "#E06D28",
+        card: "#150E11", ink: "#ECC286", contrast: "11.5:1",
+        text: "Even when the sun tucked itself like a ripe apricot behind the purple mountains, Little Lion's paws still wanted to trot, and his ears still wanted to listen.",
+        cue: "Let the soft 'shhh' page turn echo the sun tucking behind the mountains.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2100K Mary Blair sunset. A glowing round ripe-apricot sun (#E06D28) half-tucked behind layered velvet-purple and dusky plum mountain ridges (#3D213B). On a low sandstone orchard wall perches Little Lion in three-quarter back-profile with oversized round felted ears perked high listening to the twilight valley.`
+      },
+      {
+        id: 6, cct: 2080, start: 83, end: 109, mEdi: "0.0773 lx",
+        ground: "#110E17", mid: "#2B2136", rim: "#D6893A", accent: "#5C2A52",
+        card: "#140D0E", ink: "#EAC083", contrast: "11.3:1",
+        text: "Baba Lion smiled, walked over in the soft twilight, and rested one big, warm, steady paw right between Little Lion's shoulders. 'Listen closely,' Baba Lion murmured, his voice deep and rumbling like distant summer thunder. 'Do you hear that?'",
+        cue: "Rest a warm flat palm gently between your child's shoulder blades.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2080K deep amber-indigo dusk. Intimate medium portrait of Baba Lion (golden-ochre felted wool father lion, lush burnt-sienna wool mane, calm amber eyes, gentle closed-lip smile, woven oatmeal-and-cedar cotton cloak) resting one broad, plush golden wool paw gently right between Little Lion's small shoulders under a deep velvet plum-indigo twilight sky.`
+      },
+      {
+        id: 7, cct: 2050, start: 109, end: 141, mEdi: "0.1136 lx",
+        ground: "#0F1318", mid: "#1F2A33", rim: "#C9853E", accent: "#7A8B99",
+        card: "#120E0D", ink: "#E7BC7F", contrast: "10.9:1",
+        text: "Little Lion tilted his head. Out in the orchard, the noisy daytime sparrows had tucked their beaks beneath their wings. The silver stream had slowed its rushing splash into a low, sleepy purr over smooth river stones. Even the wind had folded its big wings, and lain down in the tall grass.",
+        cue: "Pause two quiet seconds after 'tall grass' to listen to the room together.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2050K quiet orchard nocturne. Three tiny plump needle-felted sparrows asleep on an upper blossom branch with beaks tucked beneath their wings; mid-ground satin-silver stream (#7A8B99) gliding over dark smooth river stones beside folded resting tall grass; foreground silhouette of Little Lion tilting his head curiously.`
+      },
+      {
+        id: 8, cct: 2020, start: 141, end: 175, mEdi: "0.0523 lx",
+        ground: "#110D0C", mid: "#291C18", rim: "#CA8138", accent: "#C82829",
+        card: "#140D0A", ink: "#E5B97B", contrast: "10.6:1",
+        text: "'Every strong creature in the valley has two jobs,' Baba Lion said softly. 'In the golden light, our job is to run and laugh and stay right in the middle of the pack. And when the ruby lantern lights up at night, our job is to rest in our own cozy nest, so tomorrow's strength can grow inside our bones.'",
+        cue: "Reframes sleep positively as growing tomorrow's strength inside our bones.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 2020K deep warm twilight. Baba Lion in his oatmeal-cedar cloak crouches eye-to-eye with Little Lion on a quiet garden stone path leading toward a carved hillside sandstone den archway where a small warm ruby-red lantern glint (#C82829) glows inside.`
+      },
+      {
+        id: 9, cct: 1980, start: 175, end: 203, mEdi: "0.0446 lx",
+        ground: "#100908", mid: "#281311", rim: "#C46A33", accent: "#C82829",
+        card: "#130B09", ink: "#E3B476", contrast: "10.2:1",
+        text: "Together, they padded softly into the quiet sleeping den. Right beside the doorway sat a small glass lantern. Baba Lion touched its rim, and a gentle, dim ruby-red glow warmed the shadows, soft as a single coal after a campfire has stopped crackling.",
+        cue: "Crosses below 2000K into dim single-coal ruby lantern light.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1980K Shaun Tan chiaroscuro sleeping den interior. Beside the arched sandstone doorway on a low cedar stool sits a small hexagonal brass-and-glass lantern. Baba Lion gently touches its brass rim with one broad paw while Little Lion watches; a dim velvety ruby-red coal glow (#C82829) warms both lions' felted faces.`
+      },
+      {
+        id: 10, cct: 1950, start: 203, end: 227, mEdi: "0.0399 lx",
+        ground: "#0F0908", mid: "#241210", rim: "#BC6330", accent: "#C82829",
+        card: "#120A08", ink: "#E0B072", contrast: "9.9:1",
+        text: "'Watch this lantern,' Baba said warmly. 'All through the quiet night, while the moon sails across the roof, this lantern glows ruby red. Red means every bed in the den is resting. Baba's ledge is resting. The orchard is resting. Your cozy nest is resting.'",
+        cue: "Read the four 'is resting' lines in a slow, reassuring lullaby cadence.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1950K ruby-amber nocturnal den sanctuary. Beside the doorway glows the faceted glass lantern in steady dim ruby red (#C82829); high through an arched stone window shines a slender warm crescent moon over cypress tips; Baba's sleeping ledge and Little Lion's round floor nest rest peacefully in warm shadow.`
+      },
+      {
+        id: 11, cct: 1980, start: 227, end: 248, mEdi: "0.0794 lx",
+        ground: "#101512", mid: "#24352B", rim: "#D99646", accent: "#2E8B57",
+        card: "#13100C", ink: "#E4B678", contrast: "10.2:1",
+        text: "'And when morning arrives, this light turns soft emerald green. And green means you can bring your pillow, leap right up onto Baba's ledge, and wake me for morning cuddles.'",
+        cue: "Links staying in bed under ruby light with joyful morning cuddles.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1980K cloud-bordered morning thought-vignette enclosed inside dark night-den umber borders. Inside the soft cloud frame, the small doorway brass lantern glows soft translucent emerald-jade green (#2E8B57, 4% canvas area) in gentle dawn gold while joyful Little Lion hugs a tiny cream pillow leaping onto Baba Lion's welcoming paws.`
+      },
+      {
+        id: 12, cct: 1950, start: 248, end: 299, mEdi: "0.0439 lx",
+        ground: "#0F0A08", mid: "#261611", rim: "#C16E35", accent: "#B83228",
+        card: "#120B09", ink: "#DFB071", contrast: "9.8:1",
+        text: "Little Lion looked at his own sleeping nest. Earlier, when the den grew quiet in the dark, Little Lion sometimes woke up, wondered where everyone had gone, and padded over to climb onto Baba's sleeping ledge, pushing and burrowing sideways with all four paws until Baba Lion had only one tiny corner left for his tail. Baba Lion chuckled softly. 'Tonight,' he whispered, 'we are going to build your nest the way the mountain kings build theirs, so your bed hugs you back all night long.'",
+        cue: "Share a warm, shame-free smile on 'one tiny corner left for his tail.'",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1950K dim ember two-tier storybook illustration. Upper memory cloud shows tiny Little Lion sprawled sideways with all four paws across Baba's ledge while patient smiling Baba perches on one tiny corner with just his tufted tail-tip tucked on; below, cloaked Baba chuckles warmly beside Little Lion's round nest.`
+      },
+      {
+        id: 13, cct: 1930, start: 299, end: 331, mEdi: "0.0482 lx",
+        ground: "#0E0908", mid: "#25150F", rim: "#BE6B33", accent: "#B54A2A",
+        card: "#120A08", ink: "#DDAC6E", contrast: "9.5:1",
+        text: "First, Baba Lion rolled a firm, soft bolster cushion right along the side of Little Lion's nest, forming a snug, curving wall. Little Lion curled down on his side and pressed his back gently against that ridge. It did not slide away. It held him steady and snug, like the warm curve of a canyon wall.",
+        cue: "Invite your child to feel the cozy mattress or pillow supporting their back.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1930K ruby-amber tactile close-up. Overhead three-quarter view of Little Lion curled snugly on his side inside his nest, pressing his fuzzy apricot-gold spine comfortably against a firm woven terracotta-and-ochre bolster cushion (#B54A2A) rolled into a curving canyon-wall ridge while Baba's broad paws steady its outer curve.`
+      },
+      {
+        id: 14, cct: 1920, start: 331, end: 368, mEdi: "0.0565 lx",
+        ground: "#0E0908", mid: "#23140F", rim: "#BA6A34", accent: "#A8643B",
+        card: "#110A08", ink: "#DCAA6C", contrast: "9.3:1",
+        text: "Next, Baba Lion took off his own soft cotton cloak, the one that smelled like sun-warmed cedarwood, evening tea, and Baba himself, and stretched it smoothly right over Little Lion's pillow. 'My cloak stays on watch right under your cheek all night,' Baba whispered. 'Even with your eyes closed, whenever you breathe in, you know I am right near you.'",
+        cue: "Invite one slow, comforting breath against their soft pillow.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1920K dim candle-ember close-up. Uncloaked Baba Lion smooths his woven oatmeal-and-cedar cotton cloak (#A8643B) neatly across Little Lion's pillow inside the bolster-rimmed nest while Little Lion nuzzles one fuzzy honey-cream cheek contentedly onto the cloak with half-closed softening eyelids.`
+      },
+      {
+        id: 15, cct: 1900, start: 368, end: 403, mEdi: "0.0356 lx",
+        ground: "#0D0807", mid: "#21120E", rim: "#B55F2F", accent: "#C82829",
+        card: "#110907", ink: "#DAA669", contrast: "9.0:1",
+        text: "'Now,' Baba murmured, kneeling low beside the nest. 'Before a lion's eyes can sleep, his muscles get to put down everything they carried today.' Baba rested both warm, heavy palms slowly down on Little Lion's shoulders, holding steady for one, two, three. 'Let your shoulders drop, deep into the bed.'",
+        cue: "Gentle 3-second palm press on shoulders ('one... two... three') if enjoyed.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1900K low-key ruby chiaroscuro. Uncloaked Baba Lion kneels low beside the bolster nest, resting both broad, warm golden felted paws gently onto Little Lion's shoulders as the cub's heavy eyelids droop and his shoulders sink deeply into the cloak-wrapped pillow.`
+      },
+      {
+        id: 16, cct: 1880, start: 403, end: 448, mEdi: "0.0342 lx",
+        ground: "#0D0807", mid: "#1F110D", rim: "#AE5B2D", accent: "#A83328",
+        card: "#100907", ink: "#D8A366", contrast: "8.8:1",
+        text: "Then Baba pressed gently down Little Lion's arms and paws, warm and heavy. One, two, three. 'Let your hands and fingers grow soft, and still.' Then Baba pressed firmly over the blanket across Little Lion's legs and feet, heavy as warm river stones. One, two, three. 'Even fast daytime legs get to stop running now.'",
+        cue: "Gentle 'river-stone' hand presses down arms and over blanket across legs.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1880K deep ember stillness. Little Lion tucked snugly inside his curved bolster nest beneath a soft woven terracotta-and-oatmeal wool blanket (#A83328) with nearly closed sleepy eyes, while uncloaked Baba Lion presses both broad paws gently over the blanket across Little Lion's tucked hind legs like warm river stones.`
+      },
+      {
+        id: 17, cct: 1860, start: 448, end: 503, mEdi: "0.0499 lx",
+        ground: "#0C090A", mid: "#1C161B", rim: "#A85A2E", accent: "#C99A5B",
+        card: "#100908", ink: "#D6A063", contrast: "8.5:1",
+        text: "'And now,' Baba whispered, 'let's breathe once with the sleepy night bees in the orchard blossoms. Breathe in slow through your nose, take one tiny extra sip of cool night air at the top, and hum it softly all the way out. Mmmmmmm... mmmm...' Little Lion felt that warm, low buzz hum softly inside his chest, loosening his ribs, softening his jaw, resting his eyelids. 'One more slow breath in, and hum out into the quiet. Mmmmmmm... hmmm...'",
+        cue: "Practice the double-inhale + soft closed-lip 'Mmmmmmm' bee hum together twice.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1860K poetic double-plane nocturne. Inside the dim ruby-warmed den, uncloaked Baba Lion and blanket-tucked Little Lion rest side-by-side with peacefully closed eyes and softly closed humming lips; outside the small arched stone window above them, one tiny fuzzy needle-felted honeybee sleeps motionless inside a warm-amber moonlit almond blossom (#C99A5B).`
+      },
+      {
+        id: 18, cct: 1850, start: 503, end: 558, mEdi: "0.0305 lx",
+        ground: "#0C0807", mid: "#1D100D", rim: "#A6542B", accent: "#C82829",
+        card: "#0F0807", ink: "#D59E61", contrast: "8.4:1",
+        text: "'Stay cozy right here in your warm pocket,' Baba whispered, smoothing the light blanket once across Little Lion's back. 'Keep your eyes resting. I am going to take one sip of water, and peek right back in on you in less than a minute.' Before Little Lion even thought about lifting his head, he heard Baba's quiet step at the doorway, felt one warm, steady hand rest softly on his back for three calm seconds, and heard the faintest sleepy whisper: 'Good resting, Little Lion. Right next door. Sleep deep.'",
+        cue: "Models brief check-in security: steady return and 'Good resting' whisper.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1850K dim ruby-coal chiaroscuro. Little Lion rests undisturbed with peacefully closed eyes inside his bolster nest; leaning quietly inside the arched doorway beside the dim ruby-red glass lantern (#C82829), uncloaked Baba Lion rests one broad reassuring paw softly on the center of Little Lion's blanketed back.`
+      },
+      {
+        id: 19, cct: 1840, start: 558, end: 598, mEdi: "0.0302 lx",
+        ground: "#0B0809", mid: "#18131A", rim: "#9E4F29", accent: "#C82829",
+        card: "#0F0807", ink: "#D39B5E", contrast: "8.1:1",
+        text: "Hours drifted by, like slow clouds over velvet hills. Deep in the middle of the quiet night, a tiny silver breeze slipped past the window. Little Lion stirred between two dreams. One heavy eyelid blinked half open in the dark. Then his eyes saw the ruby lantern, glowing steady, calm, and red. Still resting time.",
+        cue: "Act III Ember Veil begins: rehearses calm middle-of-the-night orientation.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1840K low pillow-level midnight perspective. In soft foreground, Little Lion blinks one heavy sleepy eyelid half-open from his cotton-cloak pillow; upper-left, a sheer linen window curtain lifts gently in a breeze above dark velvet cypress hills; across the shadowed floor glows the steady dim ruby-red glass lantern (#C82829).`
+      },
+      {
+        id: 20, cct: 1830, start: 598, end: 658, mEdi: "0.0275 lx",
+        ground: "#0B0706", mid: "#1B0F0C", rim: "#9B4D27", accent: "#B8292A",
+        card: "#0E0806", ink: "#D2995C", contrast: "8.0:1",
+        text: "His nose breathed in the soft pillow beneath his cheek: warm cotton and cedarwood. Baba's cloak, right here, on duty. He rolled an inch backward, and his spine met the firm, cozy bolster ridge of his nest, hugging his back right in place, cool and comfortable under his light blanket. Little Lion did not need to stand up. He did not need to walk anywhere at all. He let out one long, soft sigh through his nose, tucked his paws beneath his chin, and slid back down into a dream twice as deep, and twice as sweet, as before.",
+        cue: "Let out one slow, soft nasal sigh together as Little Lion slides into dreams.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1830K ultra-serene nocturnal close portrait. Little Lion fast asleep in deep comfort: both small felted front paws tucked neatly beneath his chin atop Baba's oatmeal-cedar cotton cloak pillow, spine cradled snugly against the curved bolster ridge under a light wool blanket, bathed in faint ruby ember warmth.`
+      },
+      {
+        id: 21, cct: 1820, start: 658, end: 688, mEdi: "0.0350 lx",
+        ground: "#0A080A", mid: "#16141A", rim: "#964E2A", accent: "#B85A32",
+        card: "#0E0807", ink: "#D0975A", contrast: "7.8:1",
+        text: "Down where everything is quiet and unhurried. A warm copper kettle, resting still on cool stone. A smooth wooden boat, floating gently on dark, quiet water.",
+        cue: "Pause 4 quiet seconds between the copper kettle and the wooden boat.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1820K Miyazaki ma minimalist dream diptych, zero characters. Above: a hand-hammered antique burnished copper kettle (#B85A32) resting motionless on cool dark hearth slate with a single faint ember glint. Below: a smooth carved cedarwood rowboat floating motionless on mirror-still dark night water.`
+      },
+      {
+        id: 22, cct: 1810, start: 688, end: 709, mEdi: "0.0351 lx",
+        ground: "#0A0908", mid: "#151A14", rim: "#94532D", accent: "#2E4F34",
+        card: "#0D0806", ink: "#CE9558", contrast: "7.6:1",
+        text: "One soft white feather, settling slowly onto green moss. A soft wool blanket, rising and falling, rising and falling.",
+        cue: "Pace 'rising and falling' to your child's slow sleeping breaths.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1810K ultra-dim macro still-life nocturne, zero characters. Above: a single soft downy warm-cream feather (candlelit ivory, zero harsh pure white) resting weightlessly atop dark velvet forest moss (#2E4F34). Below: gentle undulating folds of a soft knitted merino wool blanket suggesting slow sleeping breaths.`
+      },
+      {
+        id: 23, cct: 1800, start: 709, end: 732, mEdi: "0.0318 lx",
+        ground: "#09080C", mid: "#12131E", rim: "#8C4A27", accent: "#38A3A5",
+        card: "#0D0807", ink: "#CD9356", contrast: "7.5:1",
+        text: "One turquoise star, blinking slowly in the night sky. Then a second star. Then a third.",
+        cue: "Leave 5-second silent ma pauses between the three turquoise stars.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1800K deep midnight Persian-miniature night sky, zero characters. Vast tranquil velvet midnight-indigo sky (#12131E) above dark sleeping cypress tips, featuring three small jewel-like Persian-turquoise stars (#38A3A5, <1% canvas area) in a gentle diagonal arc with soft watercolor halos.`
+      },
+      {
+        id: 24, cct: 1800, start: 732, end: 753, mEdi: "0.0234 lx",
+        ground: "#090605", mid: "#180D0A", rim: "#8E4624", accent: "#C82829",
+        card: "#0D0706", ink: "#CC9255", contrast: "7.4:1",
+        text: "While the ruby light keeps quiet watch, and Baba rests nearby. All night long, until the green light of morning.",
+        cue: "Final whisper fade into the dim Ruby Night-Watch Lantern.",
+        prompt: `${GLOBAL_PROMPT_STYLE} 1800K closing bookend study. Pull-back to Uncle Oakhart (grandfatherly cinnamon-brown felted wool bear, cream throat ruff, subtly lower left ear, thin bronze round spectacles, chunky forest-green ribbed shawl cardigan with four olive-wood buttons) fast asleep in his cognac leather armchair with eyes peacefully closed, closed-lip sleeping smile, furry paws resting over the closed 'FOREST TALES' leather book beside the steady dim ruby-red glass lantern (#C82829).`
+      }
+    ];
+
+    /* ==========================================================================
+       2. MULTI-LAYERED BESPOKE CANDLELIT SVG STORYBOOK ARTWORK ENGINE
+          Crafts atmospheric gouache + felt rim-lit SVG plates for all 24 spreads
+       ========================================================================== */
+    function buildCypressGroup(x, y, scale, litColor, shadowColor) {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <path d="M0,-150 C16,-102 24,-45 19,0 L-19,0 C-24,-45 -16,-102 0,-150 Z" fill="${shadowColor}"/>
+          <path d="M0,-150 C13,-102 19,-45 15,0 L0,0 Z" fill="${litColor}" opacity="0.72"/>
+          <rect x="-3" y="0" width="6" height="18" fill="#18100C"/>
+        </g>`;
+    }
+
+    function buildDoorwayLantern(x, y, scale, glowHex, pulseClass = "ruby-lantern-breath") {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <circle cx="0" cy="0" r="64" fill="${glowHex}" opacity="0.22" class="${pulseClass}"/>
+          <circle cx="0" cy="0" r="34" fill="${glowHex}" opacity="0.38" class="${pulseClass}"/>
+          <!-- Low Cedar Stool -->
+          <rect x="-26" y="28" width="52" height="6" rx="2" fill="#2A1710"/>
+          <rect x="-18" y="34" width="5" height="18" fill="#1C0F0A"/>
+          <rect x="13" y="34" width="5" height="18" fill="#1C0F0A"/>
+          <!-- Brass Lantern Frame -->
+          <circle cx="0" cy="-31" r="5" fill="none" stroke="#8C643B" stroke-width="2"/>
+          <polygon points="-14,-18 0,-27 14,-18" fill="#5C3F23" stroke="#9A6F41" stroke-width="1"/>
+          <polygon points="-15,-18 15,-18 18,22 -18,22" fill="#1F0B0A" stroke="#8C643B" stroke-width="1.6"/>
+          <line x1="-6" y1="-18" x2="-7" y2="22" stroke="#6E4E2E" stroke-width="1"/>
+          <line x1="6" y1="-18" x2="7" y2="22" stroke="#6E4E2E" stroke-width="1"/>
+          <ellipse cx="0" cy="5" rx="8.5" ry="11.5" fill="${glowHex}" class="${pulseClass}"/>
+          <ellipse cx="0" cy="6" rx="4" ry="6" fill="#F29F7E" opacity="0.78" class="${pulseClass}"/>
+          <rect x="-20" y="22" width="40" height="6" rx="2" fill="#52371E"/>
+        </g>`;
+    }
+
+    function buildUncleOakhartScene(sleeping = false, spread) {
+      const eyeMarkup = sleeping
+        ? `<path d="M180,213 Q188,219 196,213" fill="none" stroke="#24160E" stroke-width="2.4" stroke-linecap="round"/>
+           <path d="M224,213 Q232,219 240,213" fill="none" stroke="#24160E" stroke-width="2.4" stroke-linecap="round"/>`
+        : `<circle cx="188" cy="212" r="5.2" fill="#2B1910"/>
+           <circle cx="186" cy="210" r="1.7" fill="#E6A14B"/>
+           <circle cx="232" cy="212" r="5.2" fill="#2B1910"/>
+           <circle cx="230" cy="210" r="1.7" fill="#E6A14B"/>`;
+
+      const bookMarkup = sleeping
+        ? `<!-- Closed FOREST TALES on Lap -->
+           <g transform="translate(210, 412)">
+             <rect x="-74" y="-16" width="148" height="34" rx="6" fill="#4E2E18" stroke="#8C6239" stroke-width="1.5"/>
+             <rect x="-68" y="-11" width="136" height="6" rx="2" fill="#D8C29D" opacity="0.65"/>
+             <text x="0" y="9" text-anchor="middle" fill="#D4A14A" font-size="11" letter-spacing="2" font-family="Newsreader, Georgia, serif">FOREST TALES</text>
+           </g>`
+        : `<!-- Open Embossed FOREST TALES Hardcover -->
+           <g transform="translate(210, 395)">
+             <path d="M-88,20 L-8,-6 L-8,46 L-88,64 Z" fill="#5C3A21" stroke="#8E6338" stroke-width="1.5"/>
+             <path d="M88,20 L8,-6 L8,46 L88,64 Z" fill="#4D2F1A" stroke="#8E6338" stroke-width="1.5"/>
+             <rect x="-8" y="-6" width="16" height="54" rx="3" fill="#3B2211"/>
+             <path d="M-82,16 L-10,-4 L-10,0 L-82,20 Z" fill="#DFCAA4" opacity="0.8"/>
+             <path d="M82,16 L10,-4 L10,0 L82,20 Z" fill="#DFCAA4" opacity="0.8"/>
+             <text x="47" y="25" text-anchor="middle" transform="skewY(11)" fill="#D4A14A" font-size="9.5" font-weight="600" letter-spacing="1.4" font-family="Newsreader, Georgia, serif">FOREST</text>
+             <text x="47" y="38" text-anchor="middle" transform="skewY(11)" fill="#D4A14A" font-size="9.5" font-weight="600" letter-spacing="1.4" font-family="Newsreader, Georgia, serif">TALES</text>
+           </g>`;
+
+      return `
+        <!-- Cedarwood Study Arch & Warm Bookshelf Shadow -->
+        <path d="M35,510 L35,130 Q210,35 385,130 L385,510 Z" fill="${spread.mid}" opacity="0.55"/>
+        <!-- Doorway Ruby Lantern on Right Stool -->
+        ${buildDoorwayLantern(342, 392, 0.92, "#C82829")}
+        <!-- Cognac Leather Club Armchair (#6E3F24) -->
+        <rect x="74" y="190" width="272" height="275" rx="48" fill="#4D2A17" stroke="#7D492A" stroke-width="2"/>
+        <rect x="86" y="202" width="248" height="245" rx="40" fill="#6E3F24"/>
+        <circle cx="78" cy="348" r="32" fill="#5E341D" stroke="#855031" stroke-width="1.5"/>
+        <circle cx="342" cy="348" r="32" fill="#5E341D" stroke="#855031" stroke-width="1.5"/>
+        <!-- Uncle Oakhart Merino Rim Halo -->
+        <ellipse cx="210" cy="222" rx="74" ry="70" fill="${spread.rim}" opacity="${sleeping ? 0.16 : 0.28}"/>
+        <!-- Rounded Bear Ears (Character's Left / Viewer's Right 6% Lower with Cream Tuft) -->
+        <circle cx="152" cy="158" r="22" fill="#5A3E2C" stroke="${spread.rim}" stroke-width="1.4" stroke-opacity="0.5"/>
+        <circle cx="152" cy="159" r="11" fill="#C9B79C" opacity="0.75"/>
+        <circle cx="268" cy="165" r="22" fill="#5A3E2C" stroke="${spread.rim}" stroke-width="1.4" stroke-opacity="0.5"/>
+        <circle cx="268" cy="166" r="12" fill="#E5D8C3" opacity="0.9"/>
+        <!-- Chunky Forest-Green Vertical Rib-Knit Shawl-Collar Cardigan (#1E4329) -->
+        <path d="M92,455 C94,322 132,276 210,276 C288,276 326,322 328,455 Z" fill="#1E4329" stroke="#2E613D" stroke-width="1.6"/>
+        <!-- Subtle Vertical Knit Ribs -->
+        <g stroke="#15311D" stroke-width="2" opacity="0.65">
+          <line x1="128" y1="315" x2="122" y2="450"/><line x1="146" y1="300" x2="142" y2="450"/>
+          <line x1="164" y1="292" x2="162" y2="450"/><line x1="256" y1="292" x2="258" y2="450"/>
+          <line x1="274" y1="300" x2="278" y2="450"/><line x1="292" y1="315" x2="298" y2="450"/>
+        </g>
+        <!-- Rolled Shawl V-Collar & 4 Turned Olive-Wood Buttons -->
+        <path d="M156,278 L210,364 L264,278" fill="#2B5938" stroke="#142E1B" stroke-width="2"/>
+        <circle cx="210" cy="372" r="4.3" fill="#9C6B3B"/><circle cx="210" cy="392" r="4.3" fill="#9C6B3B"/>
+        <circle cx="210" cy="412" r="4.3" fill="#9C6B3B"/><circle cx="210" cy="432" r="4.3" fill="#9C6B3B"/>
+        <!-- Cream-Ivory Merino Beard & Throat Ruff (#DDD3C2 -> #EFE7D8) -->
+        <path d="M158,242 C158,298 184,344 210,352 C236,344 262,298 262,242 Z" fill="#DDD3C2"/>
+        <path d="M170,248 C172,292 190,330 210,338 C230,330 248,292 250,248 Z" fill="#EFE7D8" opacity="0.82"/>
+        <!-- Broad Cinnamon-Brown Felted Head (#6E4F3A / #8C684E) -->
+        <ellipse cx="210" cy="216" rx="64" ry="57" fill="#6E4F3A"/>
+        <ellipse cx="210" cy="218" rx="56" ry="49" fill="#8C684E" opacity="0.65"/>
+        <!-- Oatmeal-Taupe Snout Bridge & Wet-Felted Espresso Nose (Strictly Closed Gentle Smile) -->
+        <ellipse cx="210" cy="236" rx="25" ry="21" fill="#BCA389"/>
+        <ellipse cx="210" cy="229" rx="11.5" ry="8.2" fill="#231F1E"/>
+        <ellipse cx="207" cy="227" rx="3.2" ry="1.8" fill="#6E5A4F" opacity="0.55"/>
+        <path d="M210,237 L210,244 M196,245 Q210,253 224,245" fill="none" stroke="#3A261B" stroke-width="2.1" stroke-linecap="round"/>
+        <!-- Eyes & Thin Matte Antique-Bronze Round Wire Spectacles (#6E5438) -->
+        ${eyeMarkup}
+        <g fill="none" stroke="#8C6A46" stroke-width="2">
+          <circle cx="188" cy="212" r="15.5"/>
+          <circle cx="232" cy="212" r="15.5"/>
+          <path d="M203.5,212 Q210,208 216.5,212"/>
+          <line x1="172.5" y1="210" x2="152" y2="203"/>
+          <line x1="247.5" y1="210" x2="268" y2="203"/>
+        </g>
+        ${bookMarkup}
+        <!-- Broad Cinnamon-Brown Five-Toed Felted Paws Resting Gently -->
+        <ellipse cx="144" cy="414" rx="22" ry="15" fill="#6E4F3A" stroke="#8C684E" stroke-width="1"/>
+        <ellipse cx="276" cy="414" rx="22" ry="15" fill="#6E4F3A" stroke="#8C684E" stroke-width="1"/>
+      `;
+    }
+
+    function buildBabaLion(x, y, scale, cloaked = true, rimColor = "#DF9B46", eyesClosed = false) {
+      const cloakPath = cloaked
+        ? `<path d="M-54,18 C-48,-18 -18,-28 18,-24 C46,-20 62,8 66,54 L-52,54 Z" fill="#B89B7A" stroke="#9E5A3C" stroke-width="2.5"/>`
+        : `<ellipse cx="6" cy="28" rx="54" ry="34" fill="#B87729"/>`;
+      const eyes = eyesClosed
+        ? `<path d="M-16,-16 Q-10,-11 -4,-16" fill="none" stroke="#361B0C" stroke-width="2.2" stroke-linecap="round"/>
+           <path d="M10,-16 Q16,-11 22,-16" fill="none" stroke="#361B0C" stroke-width="2.2" stroke-linecap="round"/>`
+        : `<circle cx="-10" cy="-17" r="4.2" fill="#B86B1E"/><circle cx="-10" cy="-17" r="2.1" fill="#23120B"/><circle cx="-11.2" cy="-18.3" r="1.1" fill="#F5C77E"/>
+           <circle cx="16" cy="-17" r="4.2" fill="#B86B1E"/><circle cx="16" cy="-17" r="2.1" fill="#23120B"/><circle cx="14.8" cy="-18.3" r="1.1" fill="#F5C77E"/>`;
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <!-- Asperity Merino Rim Halo -->
+          <circle cx="3" cy="-12" r="52" fill="${rimColor}" opacity="0.22"/>
+          ${cloakPath}
+          <!-- Full Burnt-Sienna & Raw-Umber Wool Mane -->
+          <circle cx="3" cy="-12" r="46" fill="#542110"/>
+          <circle cx="3" cy="-14" r="41" fill="#7A3319" stroke="${rimColor}" stroke-width="1.4" stroke-opacity="0.45"/>
+          <!-- Ears -->
+          <circle cx="-26" cy="-42" r="10" fill="#A86B24"/><circle cx="32" cy="-42" r="10" fill="#A86B24"/>
+          <!-- Golden-Ochre Felted Face -->
+          <ellipse cx="3" cy="-12" rx="28" ry="25" fill="#C68432"/>
+          <ellipse cx="3" cy="-3" rx="15" ry="11" fill="#E3BC8B"/>
+          <polygon points="-4,-7 10,-7 3,0" fill="#8C4633"/>
+          <path d="M3,0 L3,5 M-6,6 Q3,11 12,6" fill="none" stroke="#4A2411" stroke-width="1.8" stroke-linecap="round"/>
+          ${eyes}
+          <!-- Broad Reassuring Forepaws -->
+          <ellipse cx="-22" cy="52" rx="16" ry="10" fill="#C68432"/>
+          <ellipse cx="26" cy="52" rx="16" ry="10" fill="#C68432"/>
+        </g>`;
+    }
+
+    function buildLittleLion(x, y, scale, rimColor = "#E39B4B", eyeMode = "open") {
+      let eyeSvg = "";
+      if (eyeMode === "closed") {
+        eyeSvg = `<path d="M-13,-8 Q-8,-4 -3,-8" fill="none" stroke="#3D2010" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M5,-8 Q10,-4 15,-8" fill="none" stroke="#3D2010" stroke-width="2" stroke-linecap="round"/>`;
+      } else if (eyeMode === "half") {
+        eyeSvg = `<ellipse cx="-8" cy="-8" rx="4" ry="2.1" fill="#D98829"/><circle cx="-8" cy="-8" r="1.5" fill="#1F1009"/>
+                  <path d="M5,-8 Q10,-4 15,-8" fill="none" stroke="#3D2010" stroke-width="2" stroke-linecap="round"/>`;
+      } else {
+        eyeSvg = `<circle cx="-8" cy="-9" r="4.5" fill="#D98829"/><circle cx="-8" cy="-9" r="2.3" fill="#1F1009"/><circle cx="-9.4" cy="-10.4" r="1.2" fill="#FFF0C2"/>
+                  <circle cx="10" cy="-9" r="4.5" fill="#D98829"/><circle cx="10" cy="-9" r="2.3" fill="#1F1009"/><circle cx="8.6" cy="-10.4" r="1.2" fill="#FFF0C2"/>`;
+      }
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <circle cx="1" cy="-6" r="34" fill="${rimColor}" opacity="0.25"/>
+          <!-- Compact Apricot-Gold Body -->
+          <ellipse cx="0" cy="24" rx="26" ry="20" fill="#E39B4B"/>
+          <ellipse cx="1" cy="26" rx="15" ry="14" fill="#F2CFA0" opacity="0.85"/>
+          <!-- Oversized Curious Round Ears (28% of head height) -->
+          <circle cx="-22" cy="-25" r="12" fill="#D68738" stroke="${rimColor}" stroke-width="1.2"/>
+          <circle cx="-22" cy="-25" r="6.8" fill="#F3D6AE"/>
+          <circle cx="24" cy="-25" r="12" fill="#D68738" stroke="${rimColor}" stroke-width="1.2"/>
+          <circle cx="24" cy="-25" r="6.8" fill="#F3D6AE"/>
+          <!-- Ruffled Baby Crown Mane Tuft -->
+          <circle cx="1" cy="-9" r="25" fill="#C96D2E"/>
+          <ellipse cx="1" cy="-7" rx="21" ry="19" fill="#E39B4B"/>
+          <ellipse cx="1" cy="0" rx="12" ry="8.5" fill="#F2CFA0"/>
+          <polygon points="-3,-3 5,-3 1,2" fill="#B5634A"/>
+          <path d="M-5,5 Q1,9 7,5" fill="none" stroke="#593019" stroke-width="1.6" stroke-linecap="round"/>
+          ${eyeSvg}
+          <!-- Small Nimble Paws -->
+          <ellipse cx="-12" cy="40" rx="9" ry="6" fill="#F2CFA0"/>
+          <ellipse cx="14" cy="40" rx="9" ry="6" fill="#F2CFA0"/>
+        </g>`;
+    }
+
+    function renderSpreadSVG(spread) {
+      const id = spread.id;
+      let sceneBody = "";
+
+      switch (id) {
+        case 1:
+          sceneBody = buildUncleOakhartScene(false, spread);
+          break;
+
+        case 2:
+          sceneBody = `
+            <ellipse cx="210" cy="250" rx="190" ry="130" fill="#E09B45" opacity="0.18"/>
+            ${buildCypressGroup(62, 340, 1.15, "#175940", "#0C291E")}
+            ${buildCypressGroup(112, 355, 0.9, "#175940", "#0A2319")}
+            ${buildCypressGroup(326, 332, 1.25, "#175940", "#0C291E")}
+            ${buildCypressGroup(372, 352, 0.95, "#175940", "#0A2319")}
+            <path d="M0,350 Q210,322 420,355 L420,540 L0,540 Z" fill="#2A1D17"/>
+            <rect x="38" y="362" width="344" height="16" rx="4" fill="#4A3222"/>
+            ${buildBabaLion(168, 314, 1.02, true, spread.rim, false)}
+            ${buildLittleLion(258, 336, 0.95, spread.rim, "open")}
+          `;
+          break;
+
+        case 3:
+          sceneBody = `
+            <path d="M30,440 L30,145 Q120,75 210,145 Q300,75 390,145 L390,440 Z" fill="#2A1810" opacity="0.7"/>
+            <!-- Elder Silhouette & Gentle Paw Ruffling Little Lion's Mane -->
+            ${buildBabaLion(130, 225, 0.88, true, spread.rim, false)}
+            ${buildLittleLion(235, 242, 1.05, spread.rim, "open")}
+            <ellipse cx="222" cy="198" rx="18" ry="10" transform="rotate(-18 222 198)" fill="#C68432"/>
+            <!-- Engraved Hammered Antique Brass Tea Tray -->
+            <ellipse cx="210" cy="374" rx="138" ry="38" fill="#7D5622" stroke="#D19A4B" stroke-width="2.5"/>
+            <ellipse cx="210" cy="374" rx="122" ry="30" fill="#9A6B2B"/>
+            <!-- Tiny Ruby-Amber Tea Glasses -->
+            <rect x="128" y="344" width="16" height="24" rx="3" fill="#C93B2B" stroke="#F0C77E" stroke-width="1.2"/>
+            <rect x="154" y="348" width="16" height="24" rx="3" fill="#C93B2B" stroke="#F0C77E" stroke-width="1.2"/>
+            <!-- Sliced Apples, Warm Flatbread & Wild Honey Pot -->
+            <path d="M188,368 Q202,352 216,368 Z" fill="#E8CFA6" stroke="#B83B2B" stroke-width="1.5"/>
+            <ellipse cx="242" cy="374" rx="24" ry="10" fill="#C98A4B"/>
+            <ellipse cx="286" cy="358" rx="16" ry="18" fill="#D98B2B" stroke="#8C5219" stroke-width="1.5"/>
+            <ellipse cx="286" cy="345" rx="11" ry="4" fill="#F5B841"/>
+          `;
+          break;
+
+        case 4:
+          sceneBody = `
+            <!-- Warm Blurred Pride Silhouettes -->
+            <circle cx="92" cy="220" r="46" fill="#2E1A10" opacity="0.75"/>
+            <circle cx="328" cy="225" r="50" fill="#2E1A10" opacity="0.75"/>
+            <!-- Terracotta Courtyard Tiles (#D96B27) -->
+            <path d="M0,338 L420,338 L420,520 L0,520 Z" fill="#29150C"/>
+            <polygon points="45,355 195,355 175,412 20,412" fill="#D96B27" opacity="0.42"/>
+            <polygon points="215,355 375,355 395,412 235,412" fill="#D96B27" opacity="0.34"/>
+            <!-- Joyful Low-Angle Little Lion Mid-Trot -->
+            ${buildLittleLion(210, 285, 1.65, spread.rim, "open")}
+          `;
+          break;
+
+        case 5:
+          sceneBody = `
+            <!-- Ripe Apricot Sun (#E06D28) Nestling Behind Velvet-Purple Mountains -->
+            <circle cx="210" cy="235" r="78" fill="#E06D28" opacity="0.28"/>
+            <circle cx="210" cy="242" r="52" fill="#E06D28"/>
+            <path d="M0,295 L108,205 L218,275 L328,192 L420,275 L420,460 L0,460 Z" fill="#3D213B"/>
+            <path d="M0,330 L148,248 L272,315 L420,238 L420,500 L0,500 Z" fill="#251329"/>
+            <!-- Low Sandstone Garden Wall & Perked-Ear Little Lion -->
+            <rect x="0" y="368" width="420" height="44" fill="#382229" stroke="#DF8B38" stroke-width="1" stroke-opacity="0.35"/>
+            ${buildLittleLion(226, 326, 1.18, "#DF8B38", "open")}
+          `;
+          break;
+
+        case 6:
+          sceneBody = `
+            <path d="M0,310 Q210,275 420,315 L420,520 L0,520 Z" fill="#1C1424"/>
+            ${buildBabaLion(162, 272, 1.32, true, spread.rim, false)}
+            ${buildLittleLion(268, 308, 1.12, spread.rim, "open")}
+            <!-- Baba's Broad Golden Grounding Paw Between Little Lion's Shoulders -->
+            <ellipse cx="246" cy="312" rx="24" ry="13" fill="#DF9B46" stroke="#8C561B" stroke-width="1.2"/>
+          `;
+          break;
+
+        case 7:
+          sceneBody = `
+            <!-- Upper Blossom Branch & Three Sleeping Felted Sparrows -->
+            <path d="M0,122 Q165,148 330,112" fill="none" stroke="#36261E" stroke-width="7" stroke-linecap="round"/>
+            <g transform="translate(115,118)"><ellipse cx="0" cy="0" rx="15" ry="11" fill="#7D624C"/><circle cx="7" cy="-3" r="6" fill="#9E8067"/></g>
+            <g transform="translate(158,123)"><ellipse cx="0" cy="0" rx="15" ry="11" fill="#7D624C"/><circle cx="7" cy="-3" r="6" fill="#9E8067"/></g>
+            <g transform="translate(204,119)"><ellipse cx="0" cy="0" rx="15" ry="11" fill="#7D624C"/><circle cx="7" cy="-3" r="6" fill="#9E8067"/></g>
+            <!-- Satin-Silver Stream (#7A8B99) Over Smooth River Stones -->
+            <path d="M35,250 C145,238 255,285 395,268 C340,315 190,322 50,305 Z" fill="#7A8B99" opacity="0.58"/>
+            <ellipse cx="140" cy="296" rx="22" ry="9" fill="#232D36"/>
+            <ellipse cx="222" cy="288" rx="26" ry="10" fill="#1D262E"/>
+            <!-- Little Lion Head-Tilt Listening Silhouette -->
+            <g transform="rotate(-9 306 346)">
+              ${buildLittleLion(306, 346, 1.22, spread.rim, "open")}
+            </g>
+          `;
+          break;
+
+        case 8:
+          sceneBody = `
+            ${buildCypressGroup(58, 290, 0.92, "#1C382B", "#0E1C16")}
+            <!-- Hillside Carved Den Archway with Faint Ruby Glint -->
+            <path d="M235,340 L235,190 Q310,128 385,190 L385,340 Z" fill="#291C18" stroke="#4D3326" stroke-width="3"/>
+            <path d="M262,340 L262,212 Q310,166 358,212 L358,340 Z" fill="#120908"/>
+            ${buildDoorwayLantern(326, 296, 0.56, "#C82829")}
+            <!-- Baba Crouching Eye-to-Eye with Little Lion -->
+            ${buildBabaLion(132, 312, 1.18, true, spread.rim, false)}
+            ${buildLittleLion(226, 334, 1.05, spread.rim, "open")}
+          `;
+          break;
+
+        case 9:
+          sceneBody = `
+            <!-- Chiaroscuro Den Interior & Single-Coal Ruby Lantern -->
+            <path d="M24,470 L24,125 Q210,45 396,125 L396,470 Z" fill="#1B0D0B"/>
+            ${buildDoorwayLantern(298, 312, 1.25, "#C82829")}
+            ${buildBabaLion(134, 298, 1.22, true, "#C82829", false)}
+            <!-- Baba's Paw Touching Lantern Brass Rim -->
+            <ellipse cx="242" cy="294" rx="22" ry="11" fill="#C68432"/>
+            ${buildLittleLion(214, 342, 1.02, "#C82829", "open")}
+          `;
+          break;
+
+        case 10:
+          sceneBody = `
+            <!-- Arched Den Window with Crescent Moon -->
+            <path d="M58,215 L58,135 Q92,102 126,135 L126,215 Z" fill="#141824" stroke="#3B231C" stroke-width="4"/>
+            <path d="M96,138 A18,18 0 1,0 96,174 A13,13 0 1,1 96,138 Z" fill="#E3B476" opacity="0.85"/>
+            <!-- Baba's Ledge, Round Cozy Nest & Steady Ruby Lantern -->
+            <rect x="34" y="328" width="142" height="32" rx="12" fill="#3B2119"/>
+            <ellipse cx="222" cy="378" rx="68" ry="26" fill="#4A291D" stroke="#7A442E" stroke-width="2"/>
+            ${buildDoorwayLantern(342, 326, 1.0, "#C82829")}
+            ${buildBabaLion(118, 286, 0.98, true, "#C82829", false)}
+            ${buildLittleLion(215, 348, 0.92, "#C82829", "open")}
+          `;
+          break;
+
+        case 11:
+          sceneBody = `
+            <!-- Soft Warm Cloud Morning Thought-Vignette (Emerald Lantern 4% Area) -->
+            <rect x="28" y="88" width="364" height="326" rx="90" fill="#24352B" stroke="#D99646" stroke-width="1.5" stroke-opacity="0.35"/>
+            ${buildDoorwayLantern(322, 255, 0.85, "#2E8B57")}
+            <rect x="58" y="318" width="175" height="34" rx="14" fill="#593B24"/>
+            ${buildBabaLion(124, 272, 1.08, false, "#D99646", false)}
+            <!-- Little Lion Leaping with Tiny Cream Pillow -->
+            <g transform="rotate(-14 232 252)">
+              ${buildLittleLion(232, 252, 1.0, "#D99646", "open")}
+              <rect x="195" y="258" width="34" height="22" rx="7" fill="#F2DEC0" stroke="#C9A677" stroke-width="1.2"/>
+            </g>
+          `;
+          break;
+
+        case 12:
+          sceneBody = `
+            <!-- Top Memory Cloud: Little Lion Sprawled Sideways, One Tiny Corner for Baba's Tail -->
+            <rect x="44" y="82" width="332" height="145" rx="48" fill="#261611" stroke="#8C4E2B" stroke-width="1" stroke-opacity="0.4"/>
+            <rect x="78" y="168" width="256" height="28" rx="10" fill="#4D2B1D"/>
+            ${buildLittleLion(205, 148, 0.86, spread.rim, "closed")}
+            ${buildBabaLion(102, 142, 0.72, false, spread.rim, false)}
+            <path d="M326,174 Q352,158 346,142" fill="none" stroke="#C68432" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="346" cy="140" r="6" fill="#7A3319"/>
+            <!-- Below: Cloaked Baba Chuckling Warmly Beside Nest -->
+            ${buildBabaLion(145, 326, 1.08, true, spread.rim, true)}
+            ${buildLittleLion(262, 352, 0.96, spread.rim, "open")}
+          `;
+          break;
+
+        case 13:
+          sceneBody = `
+            <!-- Woven Canyon-Wall Bolster Cushion (#B54A2A) Hugging Little Lion's Spine -->
+            <ellipse cx="212" cy="318" rx="136" ry="74" fill="#2B1610"/>
+            <path d="M95,310 C95,245 318,245 322,318 C322,354 282,360 282,322 C280,278 138,278 135,318 Z" fill="#B54A2A" stroke="#DF9559" stroke-width="2"/>
+            ${buildBabaLion(208, 178, 0.98, true, spread.rim, false)}
+            <g transform="rotate(14 208 326)">
+              ${buildLittleLion(208, 326, 1.18, spread.rim, "open")}
+            </g>
+          `;
+          break;
+
+        case 14:
+          sceneBody = `
+            <!-- Uncloaked Baba Smoothing Oatmeal-Cedar Cotton Cloak (#A8643B) Over Pillow -->
+            <ellipse cx="215" cy="336" rx="138" ry="68" fill="#2A150F"/>
+            <rect x="122" y="294" width="176" height="62" rx="22" fill="#C8B092" stroke="#9E5A3C" stroke-width="3"/>
+            ${buildBabaLion(146, 206, 1.12, false, spread.rim, false)}
+            ${buildLittleLion(235, 316, 1.12, spread.rim, "half")}
+          `;
+          break;
+
+        case 15:
+          sceneBody = `
+            <!-- Shoulders 1, 2, 3 Deep-Pressure Settling -->
+            ${buildDoorwayLantern(350, 250, 0.72, "#C82829")}
+            <ellipse cx="212" cy="352" rx="138" ry="60" fill="#26130E"/>
+            <rect x="124" y="318" width="166" height="48" rx="18" fill="#B89B7A"/>
+            ${buildBabaLion(165, 224, 1.18, false, "#C82829", true)}
+            ${buildLittleLion(226, 332, 1.12, "#B55F2F", "half")}
+            <ellipse cx="206" cy="326" rx="22" ry="12" fill="#C68432"/>
+            <ellipse cx="246" cy="326" rx="22" ry="12" fill="#C68432"/>
+          `;
+          break;
+
+        case 16:
+          sceneBody = `
+            <!-- Woven Terracotta-Oatmeal Blanket (#A83328) & River-Stone Paw Presses -->
+            <ellipse cx="210" cy="350" rx="142" ry="62" fill="#24120D"/>
+            ${buildBabaLion(156, 222, 1.14, false, spread.rim, true)}
+            ${buildLittleLion(182, 332, 1.05, spread.rim, "closed")}
+            <path d="M168,318 C215,298 286,308 312,358 L166,366 Z" fill="#A83328" stroke="#C9A982" stroke-width="2"/>
+            <ellipse cx="248" cy="324" rx="22" ry="11" fill="#C68432"/>
+            <ellipse cx="284" cy="332" rx="22" ry="11" fill="#C68432"/>
+          `;
+          break;
+
+        case 17:
+          sceneBody = `
+            <!-- Arched Window with Sleeping Fuzzy Honeybee in Moonlit Almond Blossom -->
+            <circle cx="312" cy="158" r="58" fill="#231D24" stroke="#4A342B" stroke-width="3"/>
+            <circle cx="312" cy="160" r="32" fill="#C99A5B" opacity="0.82"/>
+            <circle cx="312" cy="160" r="18" fill="#E6C38E" opacity="0.88"/>
+            <!-- Tiny Sleeping Felted Honeybee -->
+            <ellipse cx="312" cy="160" rx="11" ry="7.5" fill="#D99B26"/>
+            <line x1="309" y1="153" x2="309" y2="167" stroke="#2B1B12" stroke-width="2.5"/>
+            <line x1="315" y1="153" x2="315" y2="167" stroke="#2B1B12" stroke-width="2.5"/>
+            <ellipse cx="312" cy="152" rx="7" ry="3.5" fill="#F5E6CC" opacity="0.75"/>
+            <!-- Baba & Little Lion Side-by-Side Humming with Closed Eyes & Closed Lips -->
+            ${buildBabaLion(138, 304, 1.15, false, spread.rim, true)}
+            ${buildLittleLion(244, 336, 1.08, spread.rim, "closed")}
+            <path d="M225,332 C265,318 308,328 322,366 L218,368 Z" fill="#A83328" opacity="0.9"/>
+          `;
+          break;
+
+        case 18:
+          sceneBody = `
+            <!-- Arched Ruby Doorway & Baba's Reassuring 3-Second Return Paw -->
+            <path d="M72,380 L72,135 Q165,75 258,135 L258,380 Z" fill="#150B09" stroke="#361D16" stroke-width="4"/>
+            ${buildDoorwayLantern(98, 318, 0.85, "#C82829")}
+            ${buildBabaLion(165, 255, 1.08, false, "#C82829", true)}
+            <ellipse cx="268" cy="364" rx="96" ry="38" fill="#26130E"/>
+            ${buildLittleLion(248, 346, 0.98, "#A6542B", "closed")}
+            <path d="M236,342 C276,328 324,338 338,372 L232,374 Z" fill="#A83328"/>
+            <ellipse cx="272" cy="336" rx="22" ry="11" fill="#C68432"/>
+          `;
+          break;
+
+        case 19:
+          sceneBody = `
+            <!-- Low Pillow Perspective: Gauzy Curtain Breeze, Velvet Hills & Steady Ruby Lantern -->
+            <rect x="44" y="108" width="118" height="148" rx="58" fill="#141724" stroke="#2E2226" stroke-width="4"/>
+            <path d="M46,225 Q102,195 160,222 L160,256 L46,256 Z" fill="#17241E"/>
+            <path d="M148,118 C176,158 192,195 168,248 L152,248 Z" fill="#8E99A8" opacity="0.24"/>
+            ${buildDoorwayLantern(326, 298, 1.05, "#C82829")}
+            <!-- Little Lion Half-Open Heavy Eyelid on Cloak Pillow -->
+            <rect x="28" y="346" width="196" height="54" rx="22" fill="#8F785D" opacity="0.65"/>
+            ${buildLittleLion(122, 344, 1.18, "#9E4F29", "half")}
+          `;
+          break;
+
+        case 20:
+          sceneBody = `
+            <!-- Close Serene Portrait: Little Lion Fast Asleep, Paws Tucked Under Chin -->
+            <path d="M62,332 C62,238 358,238 362,338 C362,385 308,388 308,342 C304,282 118,282 114,340 Z" fill="#8F2822" opacity="0.78"/>
+            <rect x="88" y="318" width="244" height="72" rx="28" fill="#9E8568" opacity="0.72"/>
+            ${buildLittleLion(210, 306, 1.55, "#B8292A", "closed")}
+            <!-- Tucked Front Paws Under Chin -->
+            <ellipse cx="195" cy="332" rx="14" ry="9" fill="#F2CFA0"/>
+            <ellipse cx="225" cy="332" rx="14" ry="9" fill="#F2CFA0"/>
+          `;
+          break;
+
+        case 21:
+          sceneBody = `
+            <!-- Miyazaki Ma Diptych I: Burnished Copper Kettle & Wooden Boat on Still Water -->
+            <ellipse cx="210" cy="186" rx="124" ry="20" fill="#1D1A22"/>
+            <ellipse cx="210" cy="164" rx="46" ry="34" fill="#B85A32"/>
+            <ellipse cx="198" cy="156" rx="16" ry="10" fill="#E08A58" opacity="0.45"/>
+            <path d="M178,134 Q210,102 242,134" fill="none" stroke="#7A3E22" stroke-width="5"/>
+            <path d="M252,158 Q276,142 280,128" fill="none" stroke="#B85A32" stroke-width="6" stroke-linecap="round"/>
+            <!-- Quiet Mist Divider & Cedar Rowboat -->
+            <ellipse cx="210" cy="348" rx="168" ry="38" fill="#0D1018"/>
+            <path d="M118,334 Q210,374 302,334 L278,318 L142,318 Z" fill="#6E3F24" stroke="#965A38" stroke-width="1.5"/>
+            <path d="M132,356 Q210,364 288,356" fill="none" stroke="#475366" stroke-width="1.2" opacity="0.45"/>
+          `;
+          break;
+
+        case 22:
+          sceneBody = `
+            <!-- Diptych II: Downy Warm-Cream Feather on Forest Moss & Breathing Wool Blanket -->
+            <ellipse cx="210" cy="204" rx="136" ry="40" fill="#2E4F34"/>
+            <ellipse cx="182" cy="196" rx="74" ry="22" fill="#3B6342" opacity="0.65"/>
+            <!-- Soft Candlelit Ivory Feather -->
+            <path d="M138,188 C176,158 242,160 282,184 C244,198 178,198 138,188 Z" fill="#C8B294" class="ruby-lantern-breath"/>
+            <path d="M128,190 Q206,178 284,184" fill="none" stroke="#EFE0C6" stroke-width="1.8"/>
+            <!-- Undulating Merino Wool Blanket Folds -->
+            <path d="M0,336 Q105,302 210,332 Q315,362 420,326 L420,490 L0,490 Z" fill="#1F2920" class="ruby-lantern-breath"/>
+            <path d="M0,368 Q115,338 225,366 Q330,392 420,362 L420,510 L0,510 Z" fill="#141C15"/>
+          `;
+          break;
+
+        case 23:
+          sceneBody = `
+            <!-- Deep Midnight Sky & Three Persian-Turquoise Stars (#38A3A5, <1% Area) -->
+            <!-- Star 1 -->
+            <g transform="translate(116, 138)" class="turquoise-star-pulse">
+              <circle cx="0" cy="0" r="16" fill="#38A3A5" opacity="0.22"/>
+              <path d="M0,-9 L2.2,-2.2 L9,0 L2.2,2.2 L0,9 L-2.2,2.2 L-9,0 L-2.2,-2.2 Z" fill="#38A3A5"/>
+            </g>
+            <!-- Star 2 -->
+            <g transform="translate(212, 188)" class="turquoise-star-pulse" style="animation-delay: 2.2s;">
+              <circle cx="0" cy="0" r="15" fill="#38A3A5" opacity="0.2"/>
+              <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#38A3A5"/>
+            </g>
+            <!-- Star 3 -->
+            <g transform="translate(306, 236)" class="turquoise-star-pulse" style="animation-delay: 4.4s;">
+              <circle cx="0" cy="0" r="14" fill="#38A3A5" opacity="0.18"/>
+              <path d="M0,-7.5 L1.8,-1.8 L7.5,0 L1.8,1.8 L0,7.5 L-1.8,1.8 L-7.5,0 L-1.8,-1.8 Z" fill="#38A3A5"/>
+            </g>
+            <!-- Sleeping Cypress Tips -->
+            ${buildCypressGroup(74, 430, 1.05, "#111A1D", "#09080C")}
+            ${buildCypressGroup(156, 448, 0.85, "#111A1D", "#09080C")}
+            ${buildCypressGroup(292, 435, 1.12, "#111A1D", "#09080C")}
+            ${buildCypressGroup(358, 452, 0.9, "#111A1D", "#09080C")}
+          `;
+          break;
+
+        case 24:
+          sceneBody = buildUncleOakhartScene(true, spread);
+          break;
+      }
+
+      return `
+        <svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+          <defs>
+            <linearGradient id="bg-grad-${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${spread.ground}"/>
+              <stop offset="48%" stop-color="${spread.mid}"/>
+              <stop offset="86%" stop-color="${spread.ground}"/>
+              <stop offset="100%" stop-color="${spread.ground}"/>
+            </linearGradient>
+            <radialGradient id="hearth-glow-${id}" cx="52%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="${spread.accent}" stop-opacity="0.22"/>
+              <stop offset="65%" stop-color="${spread.mid}" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="${spread.ground}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Base Circadian Gouache Wash -->
+          <rect width="420" height="560" fill="url(#bg-grad-${id})"/>
+          <rect width="420" height="560" fill="url(#hearth-glow-${id})"/>
+          ${sceneBody}
+          <!-- Lower 32% Quiet Dark-Value Foreground Resting Transition -->
+          <rect x="0" y="445" width="420" height="115" fill="url(#bg-grad-${id})" opacity="0.55"/>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       3. PROCEDURAL -24.0 LUFS WEB AUDIO API "SHHH" PAPER-FOLEY SYNTHESIZER
+          68% Paul Kellet 7-State Pink + 32% Leaky-Integrator Brown Noise,
+          4th-Order 400-2800 Hz Butterworth Passband + 1150 Hz Cotton Formant,
+          C1-Continuous 3-Stage Raised-Cosine Envelope (580 ms)
+       ========================================================================== */
+    const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+    class CottonPaperFoleyEngine {
+      constructor() {
+        this.ctx = null;
+        this.noiseBuffer = null;
+        this.unlocked = false;
+        this.enabled = true;
+      }
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+          if (!this.noiseBuffer && this.ctx) {
+            this.noiseBuffer = this.buildHybridCelluloseBuffer();
+          }
+          this.unlocked = true;
+        } catch (err) {
+          // Graceful fallback if browser restricts audio context
+        }
+      }
+
+      buildHybridCelluloseBuffer() {
+        const sr = this.ctx.sampleRate || 48000;
+        const length = Math.floor(sr * 2.0); // 2.0-second unit-RMS buffer
+        const buffer = this.ctx.createBuffer(1, length, sr);
+        const data = buffer.getChannelData(0);
+
+        // Paul Kellet 7-state instrumentation-grade pink noise filter states
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        // Leaky-integrator brown noise state
+        let brown = 0;
+        let sumSq = 0;
+
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+          b6 = white * 0.115926;
+
+          brown = ((brown + 0.02 * white) / 1.02) * 3.5;
+
+          // 68% Pink + 32% Brown Hybrid Cellulose Mix
+          const sample = 0.68 * pink + 0.32 * (brown * 0.25);
+          data[i] = sample;
+          sumSq += sample * sample;
+        }
+
+        // Normalize buffer to Unit RMS (1.0) so ITU-R BS.1770 scalar locks to -24.0 LUFS
+        const rms = Math.sqrt(sumSq / length) || 1;
+        for (let i = 0; i < length; i++) {
+          data[i] /= rms;
+        }
+        return buffer;
+      }
+
+      playShhh(isActIII = false) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx || !this.noiseBuffer) return;
+
+        try {
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          // Random start offset within first 1.2s for organic non-repeating fiber grain
+          const offset = Math.random() * 1.1;
+
+          // Two cascaded 2nd-order Butterworth Highpass filters @ 400 Hz (4th-order)
+          const hp1 = this.ctx.createBiquadFilter();
+          hp1.type = "highpass";
+          hp1.frequency.value = 400;
+          hp1.Q.value = 0.7071;
+
+          const hp2 = this.ctx.createBiquadFilter();
+          hp2.type = "highpass";
+          hp2.frequency.value = 400;
+          hp2.Q.value = 0.7071;
+
+          // Two cascaded 2nd-order Butterworth Lowpass filters @ 2800 Hz (4th-order)
+          const lp1 = this.ctx.createBiquadFilter();
+          lp1.type = "lowpass";
+          lp1.frequency.value = 2800;
+          lp1.Q.value = 0.7071;
+
+          const lp2 = this.ctx.createBiquadFilter();
+          lp2.type = "lowpass";
+          lp2.frequency.value = 2800;
+          lp2.Q.value = 0.7071;
+
+          // Cotton-fiber Peaking Formant @ 1150 Hz +/- 60 Hz organic per-turn drift
+          const formant = this.ctx.createBiquadFilter();
+          formant.type = "peaking";
+          formant.frequency.value = 1150 + (Math.random() * 120 - 60);
+          formant.Q.value = 1.1;
+          formant.gain.value = 2.2;
+
+          // C1-Continuous 3-Stage Raised-Cosine Envelope over 580 ms
+          const envGain = this.ctx.createGain();
+          const peakGain = 0.1937 * (isActIII ? 0.70 : 1.0); // Soften by 30% in Act III
+          const shoulderGain = peakGain * 0.76;
+
+          const curveSamples = 128;
+          const curve = new Float32Array(curveSamples);
+          const totalDur = 0.580; // 95ms attack + 215ms mid-curl swell + 270ms release
+
+          for (let i = 0; i < curveSamples; i++) {
+            const t = (i / (curveSamples - 1)) * totalDur;
+            if (t <= 0.095) {
+              // Stage 1 (0..95ms): C1 raised-cosine lift from 0 to shoulderGain
+              const phase = t / 0.095;
+              curve[i] = shoulderGain * 0.5 * (1 - Math.cos(Math.PI * phase));
+            } else if (t <= 0.310) {
+              // Stage 2 (95..310ms): Smooth mid-curl velocity swell peaking near ~202ms
+              const phase = (t - 0.095) / 0.215;
+              curve[i] = shoulderGain + (peakGain - shoulderGain) * 0.5 * (1 - Math.cos(2 * Math.PI * phase));
+            } else {
+              // Stage 3 (310..580ms): C1 raised-cosine air-damped release to zero
+              const phase = (t - 0.310) / 0.270;
+              curve[i] = shoulderGain * 0.5 * (1 + Math.cos(Math.PI * phase));
+            }
+          }
+          curve[0] = 0;
+          curve[curveSamples - 1] = 0;
+
+          envGain.gain.setValueAtTime(0, now);
+          envGain.gain.setValueCurveAtTime(curve, now, totalDur);
+
+          src.connect(hp1);
+          hp1.connect(hp2);
+          hp2.connect(lp1);
+          lp1.connect(lp2);
+          lp2.connect(formant);
+          formant.connect(envGain);
+          envGain.connect(this.ctx.destination);
+
+          src.start(now, offset, totalDur + 0.03);
+        } catch (e) {
+          // Ignore transient Web Audio scheduling errors
+        }
+      }
+    }
+
+    /* ==========================================================================
+       4. APPLICATION STATE, HOT-SWAP ART CACHE & NARRATION SYNC CONTROLLER
+       ========================================================================== */
+    const foley = new CottonPaperFoleyEngine();
+
+    const state = {
+      currentIndex: 0,           // 0..23
+      isAnimating: false,
+      showCoReg: true,
+      autoDrift: true,
+      isPlaying: false,
+      hasExternalAudio: false,
+      audioPrimedForIOS: false,
+      virtualTimeSec: 0,
+      lastTickTs: null,
+      rafId: null,
+      customArtMap: {},          // spreadId (1..24) -> dataURL or blobURL
+      wakeTimeStr: "07:00",
+      nightWatchPreviewOverride: null // 'ruby' | 'emerald' | null
+    };
+
+    // DOM References
+    const activePlane = document.getElementById("active-plane");
+    const incomingPlane = document.getElementById("incoming-plane");
+    const spineShadow = document.getElementById("spine-shadow-overlay");
+    const emberVeil = document.getElementById("act3-ember-veil");
+    const audioEl = document.getElementById("narration-audio");
+    const telemetryBadge = document.getElementById("telemetry-badge");
+    const clockBadge = document.getElementById("clock-badge");
+    const hudPageNum = document.getElementById("hud-page-num");
+    const coverTapPrompt = document.getElementById("cover-tap-prompt");
+    const toastEl = document.getElementById("gentle-toast");
+
+    let toastTimer = null;
+    function showToast(msg, duration = 3600) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("visible"), duration);
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function formatMMSS(sec) {
+      const clamped = Math.max(0, Math.min(753, Math.floor(sec)));
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return `${pad2(m)}:${pad2(s)}`;
+    }
+
+    /* Probe ./story.mp3 quietly on startup */
+    function probeDefaultStoryAudio() {
+      const probe = new Audio();
+      probe.preload = "metadata";
+      probe.src = "./story.mp3";
+      probe.addEventListener("loadedmetadata", () => {
+        if (!state.hasExternalAudio && probe.duration > 5) {
+          audioEl.src = "./story.mp3";
+          state.hasExternalAudio = true;
+          updateAudioStatusBadge("./story.mp3 Ready");
+        }
+      });
+      probe.addEventListener("error", () => {
+        // Quietly stay in 753s Virtual Clock mode until user loads an MP3
+      });
+    }
+
+    /* Probe ./spread-01.jpg .. ./spread-24.jpg quietly without broken image icons */
+    function probeLocalSpreadArtwork(spreadId) {
+      if (state.customArtMap[spreadId]) return;
+      const fileName = `./spread-${pad2(spreadId)}.jpg`;
+      const img = new Image();
+      img.onload = () => {
+        state.customArtMap[spreadId] = fileName;
+        if (SPREADS[state.currentIndex].id === spreadId && !state.isAnimating) {
+          refreshActiveSpreadArtOnly();
+        }
+      };
+      img.onerror = () => {};
+      img.src = fileName;
+    }
+
+    /* Build HTML markup for a single spread plane (Top 72% Art + Bottom 28% Vellum Card) */
+    function buildSpreadPlaneHTML(spread) {
+      const customSrc = state.customArtMap[spread.id];
+      const rasterImgTag = customSrc
+        ? `<img src="${customSrc}" alt="Spread ${pad2(spread.id)} Illustration" class="absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-500 opacity-100" />`
+        : "";
+
+      // Responsive font sizing so dense spreads (12, 18, 20) fit comfortably without clipping
+      const wordLen = spread.text.length;
+      let proseSizeClass = "text-[16.5px] leading-[1.46]";
+      if (wordLen > 340) {
+        proseSizeClass = "text-[13.6px] leading-[1.37]";
+      } else if (wordLen > 240) {
+        proseSizeClass = "text-[14.5px] leading-[1.41]";
+      } else if (wordLen < 120 && !spread.isCover) {
+        proseSizeClass = "text-[17.5px] leading-[1.5]";
+      }
+
+      const cardBody = spread.isCover
+        ? `<div class="my-auto text-center py-1">
+             <div class="font-mono-hud text-[10px] uppercase tracking-[0.22em] opacity-70 mb-1">Uncle Oakhart's Bedtime Edition</div>
+             <h1 class="font-serif-story text-[21px] sm:text-[23px] font-medium tracking-wide leading-snug">FOREST TALES</h1>
+             <p class="font-serif-story italic text-[16px] opacity-90 mt-0.5">Baba Lion &amp; His Little Lion</p>
+             <p class="text-[12px] opacity-65 mt-1.5">${spread.subtitle}</p>
+           </div>`
+        : `<div class="vellum-scroll overflow-y-auto pr-1 my-auto max-h-full">
+             <p class="font-serif-story ${proseSizeClass} tracking-[0.005em]">${spread.text}</p>
+           </div>`;
+
+      const coRegLine = state.showCoReg
+        ? `<div class="pt-1.5 mt-1 border-t border-amber-600/15 flex items-center gap-1.5 text-[11px] italic opacity-72 truncate" title="${spread.cue}">
+             <span class="inline-block w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${spread.accent};"></span>
+             <span class="truncate">${spread.cue}</span>
+           </div>`
+        : "";
+
+      return `
+        <div class="w-full h-full relative" style="background-color: ${spread.ground};">
+          <!-- Top 72% Full-Bleed Illustration Canvas -->
+          <div class="illustration-band">
+            <div class="w-full h-full">${renderSpreadSVG(spread)}</div>
+            ${rasterImgTag}
+          </div>
+
+          <!-- Bottom 28% Dark Warm Circadian Vellum Typography Card -->
+          <article class="vellum-band" style="background-color: ${spread.card}EB; color: ${spread.ink};">
+            ${cardBody}
+            ${coRegLine}
+          </article>
+        </div>
+      `;
+    }
+
+    function refreshActiveSpreadArtOnly() {
+      const spread = SPREADS[state.currentIndex];
+      activePlane.innerHTML = buildSpreadPlaneHTML(spread);
+      syncDrawerMetadata();
+    }
+
+    /* Apply Act III Ember Veil (up to 35% extra dimming across Spreads 19–24) & Audio Gain Taper */
+    function updateCircadianTelemetryAndVeil() {
+      const spread = SPREADS[state.currentIndex];
+      const numStr = pad2(spread.id);
+      telemetryBadge.textContent = `${numStr} / 24 • ${spread.cct}K`;
+      hudPageNum.textContent = `${numStr}/24`;
+      coverTapPrompt.style.display = spread.id === 1 ? "flex" : "none";
+
+      // Act III Progressive 1800K Ember Veil (Spreads 19..24 -> 10% up to 35%)
+      if (state.autoDrift && spread.id >= 19) {
+        const step = (spread.id - 18) / 6; // 1/6 .. 6/6
+        const veilOpacity = (0.35 * step).toFixed(3);
+        emberVeil.style.opacity = veilOpacity;
+        if (state.hasExternalAudio) {
+          audioEl.volume = Math.max(0.55, 1.0 - 0.32 * step);
+        }
+      } else {
+        emberVeil.style.opacity = "0";
+        if (state.hasExternalAudio) {
+          audioEl.volume = 1.0;
+        }
+      }
+
+      syncDrawerMetadata();
+    }
+
+    /* ==========================================================================
+       5. 650 MS 3D PAGE-CURL TRANSITION CONTROLLER
+       ========================================================================== */
+    function goToSpread(targetIndex, options = { seekAudio: true, playFoley: true }) {
+      if (state.isAnimating) return;
+      if (targetIndex < 0 || targetIndex >= SPREADS.length) return;
+      if (targetIndex === state.currentIndex) return;
+
+      const forward = targetIndex > state.currentIndex;
+      const targetSpread = SPREADS[targetIndex];
+      const currentSpread = SPREADS[state.currentIndex];
+
+      state.isAnimating = true;
+
+      // Tactile 8ms Haptic Pulse where supported
+      if (navigator.vibrate) {
+        try { navigator.vibrate(8); } catch (_) {}
+      }
+
+      // Trigger -24.0 LUFS Cotton-Rag "Shhh" Foley
+      if (options.playFoley) {
+        foley.playShhh(targetSpread.id >= 19);
+      }
+
+      // Sync audio / virtual clock when manually turned
+      if (options.seekAudio) {
+        state.virtualTimeSec = targetSpread.start;
+        updateClockReadout(state.virtualTimeSec);
+        if (state.hasExternalAudio && audioEl.readyState >= 1) {
+          try {
+            audioEl.currentTime = Math.min(targetSpread.start, Math.max(0, audioEl.duration - 0.2));
+          } catch (_) {}
+        }
+      }
+
+      // Probe hot-swap raster image for upcoming spread
+      probeLocalSpreadArtwork(targetSpread.id);
+      if (targetIndex + 1 < SPREADS.length) {
+        probeLocalSpreadArtwork(SPREADS[targetIndex + 1].id);
+      }
+
+      // Set up 3D Dual-Plane Curl
+      spineShadow.classList.remove("spine-shadow-active");
+      void spineShadow.offsetWidth;
+      spineShadow.classList.add("spine-shadow-active");
+
+      if (forward) {
+        incomingPlane.innerHTML = buildSpreadPlaneHTML(targetSpread);
+        incomingPlane.className = "spread-plane curl-forward-in";
+        activePlane.innerHTML = buildSpreadPlaneHTML(currentSpread);
+        activePlane.className = "spread-plane curl-forward-out";
+      } else {
+        incomingPlane.innerHTML = buildSpreadPlaneHTML(currentSpread);
+        incomingPlane.className = "spread-plane curl-backward-out";
+        activePlane.innerHTML = buildSpreadPlaneHTML(targetSpread);
+        activePlane.className = "spread-plane curl-backward-in";
+      }
+
+      state.currentIndex = targetIndex;
+      updateCircadianTelemetryAndVeil();
+
+      setTimeout(() => {
+        activePlane.innerHTML = buildSpreadPlaneHTML(targetSpread);
+        activePlane.className = "spread-plane";
+        incomingPlane.className = "spread-plane hidden";
+        incomingPlane.innerHTML = "";
+        spineShadow.classList.remove("spine-shadow-active");
+        state.isAnimating = false;
+      }, 655);
+    }
+
+    /* ==========================================================================
+       6. SYNCED 753-SECOND NARRATION & VIRTUAL BEDTIME CLOCK ENGINE
+       ========================================================================== */
+    function updateClockReadout(sec) {
+      clockBadge.textContent = `${formatMMSS(sec)} / 12:33`;
+    }
+
+    function findSpreadIndexForTime(sec) {
+      for (let i = SPREADS.length - 1; i >= 0; i--) {
+        if (sec >= SPREADS[i].start) return i;
+      }
+      return 0;
+    }
+
+    function unlockIOSAudioAndFoleyOnce() {
+      foley.unlock();
+      if (!state.audioPrimedForIOS && !state.hasExternalAudio) {
+        state.audioPrimedForIOS = true;
+        const prevSrc = audioEl.getAttribute("src");
+        if (!prevSrc) {
+          audioEl.src = SILENT_WAV_URI;
+          const p = audioEl.play();
+          if (p && p.then) {
+            p.then(() => {
+              audioEl.pause();
+              audioEl.removeAttribute("src");
+            }).catch(() => {});
+          }
+        }
+      }
+    }
+
+    ["touchend", "mouseup", "click", "keydown"].forEach((evtName) => {
+      window.addEventListener(evtName, unlockIOSAudioAndFoleyOnce, { once: true, passive: true });
+    });
+
+    function setReadAlongPlaying(play) {
+      state.isPlaying = play;
+      const btn = document.getElementById("btn-read-along");
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+
+      if (play) {
+        btn.classList.add("active-pill");
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+
+        // If sitting at very end (753s), restart gently from 00:00
+        if (state.virtualTimeSec >= 752.5) {
+          state.virtualTimeSec = 0;
+          if (state.hasExternalAudio) audioEl.currentTime = 0;
+          if (state.currentIndex !== 0) {
+            goToSpread(0, { seekAudio: false, playFoley: true });
+          }
+        }
+
+        if (state.hasExternalAudio) {
+          audioEl.play().catch(() => {
+            showToast("Tap Read-Along once more to allow audio playback.");
+          });
+        }
+        state.lastTickTs = performance.now();
+        cancelAnimationFrame(state.rafId);
+        state.rafId = requestAnimationFrame(narrationSyncLoop);
+      } else {
+        btn.classList.remove("active-pill");
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+        if (state.hasExternalAudio) {
+          audioEl.pause();
+        }
+        cancelAnimationFrame(state.rafId);
+      }
+    }
+
+    function narrationSyncLoop(nowTs) {
+      if (!state.isPlaying) return;
+
+      if (state.hasExternalAudio && !audioEl.paused) {
+        state.virtualTimeSec = audioEl.currentTime;
+      } else if (!state.hasExternalAudio) {
+        const dt = Math.min(0.25, (nowTs - (state.lastTickTs || nowTs)) / 1000);
+        state.virtualTimeSec += dt;
+      }
+      state.lastTickTs = nowTs;
+
+      updateClockReadout(state.virtualTimeSec);
+
+      const expectedIdx = findSpreadIndexForTime(state.virtualTimeSec);
+      if (expectedIdx !== state.currentIndex && !state.isAnimating) {
+        goToSpread(expectedIdx, { seekAudio: false, playFoley: true });
+      }
+
+      // Check Story Completion at 753 seconds (12:33)
+      const totalDur = (state.hasExternalAudio && audioEl.duration > 10) ? audioEl.duration : 753;
+      if (state.virtualTimeSec >= totalDur) {
+        setReadAlongPlaying(false);
+        updateClockReadout(753);
+        if (state.autoDrift) {
+          openNightWatchScreen();
+        }
+        return;
+      }
+
+      state.rafId = requestAnimationFrame(narrationSyncLoop);
+    }
+
+    audioEl.addEventListener("ended", () => {
+      setReadAlongPlaying(false);
+      if (state.autoDrift) {
+        openNightWatchScreen();
+      }
+    });
+
+    /* ==========================================================================
+       7. ONE-THUMB TOUCH, SWIPE & KEYBOARD NAVIGATION
+       ========================================================================== */
+    const touchLayer = document.getElementById("touch-layer");
+    let pointerStartX = null;
+    let pointerStartY = null;
+    let pointerStartTime = 0;
+
+    touchLayer.addEventListener("pointerdown", (e) => {
+      pointerStartX = e.clientX;
+      pointerStartY = e.clientY;
+      pointerStartTime = performance.now();
+    });
+
+    touchLayer.addEventListener("pointerup", (e) => {
+      if (pointerStartX === null) return;
+      const dx = e.clientX - pointerStartX;
+      const dy = e.clientY - pointerStartY;
+      const elapsed = performance.now() - pointerStartTime;
+      pointerStartX = null;
+
+      // Horizontal Swipe Gesture (|dx| > 38px)
+      if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < -38) {
+          goToSpread(state.currentIndex + 1);
+        } else if (dx > 38) {
+          goToSpread(state.currentIndex - 1);
+        }
+        return;
+      }
+
+      // Single-Thumb Tap Zone (Right 68% turns forward, Left 32% turns back)
+      if (elapsed < 550 && Math.abs(dx) < 18 && Math.abs(dy) < 18) {
+        const rect = touchLayer.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        if (relX >= 0.32) {
+          goToSpread(state.currentIndex + 1);
+        } else {
+          goToSpread(state.currentIndex - 1);
+        }
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("caregiver-drawer").classList.contains("open")) return;
+      if (!document.getElementById("night-watch-screen").classList.contains("hidden")) return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        goToSpread(state.currentIndex + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToSpread(state.currentIndex - 1);
+      }
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => goToSpread(state.currentIndex - 1));
+    document.getElementById("btn-next").addEventListener("click", () => goToSpread(state.currentIndex + 1));
+    document.getElementById("btn-read-along").addEventListener("click", () => setReadAlongPlaying(!state.isPlaying));
+
+    document.getElementById("btn-shhh").addEventListener("click", (e) => {
+      foley.enabled = !foley.enabled;
+      e.currentTarget.classList.toggle("active-pill", foley.enabled);
+      if (foley.enabled) foley.playShhh(SPREADS[state.currentIndex].id >= 19);
+      showToast(foley.enabled ? "Brushed cotton 'Shhh' page sound ON" : "Page-turn foley muted");
+    });
+
+    document.getElementById("btn-autodrift").addEventListener("click", (e) => {
+      state.autoDrift = !state.autoDrift;
+      e.currentTarget.classList.toggle("active-pill", state.autoDrift);
+      updateCircadianTelemetryAndVeil();
+      showToast(state.autoDrift
+        ? "Auto-Drift ON: 35% Act III ember dim + Ruby Night-Watch at 12:33"
+        : "Auto-Drift OFF");
+    });
+
+    /* ==========================================================================
+       8. CAREGIVER DRAWER, LOCAL MP3/ART HOT-SWAP & IN-APP AI PAINTER
+       ========================================================================== */
+    const drawerEl = document.getElementById("caregiver-drawer");
+
+    function openDrawer() {
+      syncDrawerMetadata();
+      drawerEl.classList.add("open");
+      drawerEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      drawerEl.classList.remove("open");
+      drawerEl.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("btn-drawer").addEventListener("click", openDrawer);
+    document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+    drawerEl.addEventListener("click", (e) => {
+      if (e.target === drawerEl) closeDrawer();
+    });
+
+    function updateAudioStatusBadge(text) {
+      document.getElementById("audio-status-pill").textContent = text;
+    }
+
+    // Load Local MP3 Narration Track (e.g., ElevenLabs_Untitled_document.mp3)
+    document.getElementById("input-audio-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      audioEl.src = url;
+      audioEl.load();
+      state.hasExternalAudio = true;
+      const shortName = file.name.length > 22 ? file.name.slice(0, 19) + "..." : file.name;
+      updateAudioStatusBadge(shortName);
+      showToast(`Loaded "${file.name}" — synced to all 24 spread timestamps.`);
+    });
+
+    document.getElementById("btn-test-shhh").addEventListener("click", () => {
+      const prev = foley.enabled;
+      foley.enabled = true;
+      foley.playShhh(false);
+      foley.enabled = prev;
+    });
+
+    // Multi-file Artwork Hot-Swap (spread-01.jpg..spread-24.jpg or single spread override)
+    document.getElementById("input-art-files").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      let mappedCount = 0;
+      files.forEach((file) => {
+        const match = file.name.match(/(\d{1,2})/);
+        let targetId = match ? parseInt(match[1], 10) : SPREADS[state.currentIndex].id;
+        if (files.length === 1 && (!match || targetId < 1 || targetId > 24)) {
+          targetId = SPREADS[state.currentIndex].id;
+        }
+        if (targetId >= 1 && targetId <= 24) {
+          state.customArtMap[targetId] = URL.createObjectURL(file);
+          mappedCount++;
+        }
+      });
+
+      refreshActiveSpreadArtOnly();
+      showToast(`Hot-swapped ${mappedCount} custom illustration plate${mappedCount === 1 ? "" : "s"}.`);
+    });
+
+    document.getElementById("toggle-coreg-line").addEventListener("change", (e) => {
+      state.showCoReg = e.target.checked;
+      refreshActiveSpreadArtOnly();
+    });
+
+    // Clipboard Copy Helper (iFrame-compatible document.execCommand fallback)
+    function copyTextSafe(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied Spread Master Prompt to clipboard.");
+      } catch (_) {
+        showToast("Select text inside the prompt box to copy.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById("btn-copy-prompt").addEventListener("click", () => {
+      const spread = SPREADS[state.currentIndex];
+      copyTextSafe(spread.prompt);
+    });
+
+    // Build 24-Spread Jump Grid inside Caregiver Drawer
+    function buildSpreadJumpGrid() {
+      const grid = document.getElementById("spread-jump-grid");
+      grid.innerHTML = "";
+      SPREADS.forEach((sp, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.idx = idx;
+        btn.className = "py-1.5 rounded-lg font-mono-hud text-[11px] border transition";
+        btn.textContent = pad2(sp.id);
+        btn.addEventListener("click", () => {
+          closeDrawer();
+          if (idx !== state.currentIndex) {
+            goToSpread(idx);
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function syncDrawerMetadata() {
+      const sp = SPREADS[state.currentIndex];
+      document.getElementById("drawer-spread-num").textContent = pad2(sp.id);
+      document.getElementById("drawer-prompt-box").value = sp.prompt;
+      document.getElementById("drawer-telemetry-line").textContent =
+        `[${formatMMSS(sp.start)}–${formatMMSS(sp.end)}] • ${sp.cct}K • Contrast ${sp.contrast} • Corneal m-EDI ${sp.mEdi}`;
+
+      const hasCustom = Boolean(state.customArtMap[sp.id]);
+      document.getElementById("art-layer-status").textContent = hasCustom ? "Custom / AI Plate" : "Candlelit SVG Plate";
+
+      const dlBtn = document.getElementById("btn-download-plate");
+      if (hasCustom && String(state.customArtMap[sp.id]).startsWith("data:image")) {
+        dlBtn.classList.remove("hidden");
+      } else {
+        dlBtn.classList.add("hidden");
+      }
+
+      // Highlight active spread in jump grid
+      const buttons = document.querySelectorAll("#spread-jump-grid button");
+      buttons.forEach((b, idx) => {
+        if (idx === state.currentIndex) {
+          b.className = "py-1.5 rounded-lg font-mono-hud text-[11px] border bg-amber-800/55 text-amber-100 border-amber-500/60";
+        } else {
+          b.className = "py-1.5 rounded-lg font-mono-hud text-[11px] border bg-[#110a08] text-amber-300/70 border-amber-800/25 hover:border-amber-600/40";
+        }
+      });
+    }
+
+    // In-App AI Plate Painter (Imagen 4.0 Endpoint with Exponential Backoff)
+    async function paintSpreadWithAI() {
+      const spread = SPREADS[state.currentIndex];
+      const spinner = document.getElementById("paint-spinner");
+      const label = document.getElementById("paint-btn-label");
+      const btn = document.getElementById("btn-paint-current");
+
+      spinner.classList.remove("hidden");
+      label.textContent = `Painting Spread ${pad2(spread.id)}...`;
+      btn.disabled = true;
+
+      const apiKey = "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+      const payload = {
+        instances: [{ prompt: spread.prompt }],
+        parameters: { sampleCount: 1, aspectRatio: "9:16" }
+      };
+
+      let base64Bytes = null;
+      const delays = [1000, 2000, 4000];
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            base64Bytes = data?.predictions?.[0]?.bytesBase64Encoded || null;
+            if (base64Bytes) break;
+          } else if (res.status === 401 || res.status === 403 || res.status === 400) {
+            break;
+          }
+        } catch (_) {
+          // Retry quietly on transient network throttling
+        }
+        if (attempt < delays.length) {
+          await new Promise((r) => setTimeout(r, delays[attempt]));
+        }
+      }
+
+      spinner.classList.add("hidden");
+      label.textContent = "Paint Spread Art (AI)";
+      btn.disabled = false;
+
+      if (base64Bytes) {
+        const dataUri = `data:image/png;base64,${base64Bytes}`;
+        state.customArtMap[spread.id] = dataUri;
+        refreshActiveSpreadArtOnly();
+        showToast(`Painted 9:16 jewel-tone plate for Spread ${pad2(spread.id)}!`);
+      } else {
+        copyTextSafe(spread.prompt);
+        showToast("Offline or external host detected — Master Prompt copied! You can also tap 'Load Art Files'.", 4600);
+      }
+    }
+
+    document.getElementById("btn-paint-current").addEventListener("click", paintSpreadWithAI);
+
+    document.getElementById("btn-download-plate").addEventListener("click", () => {
+      const sp = SPREADS[state.currentIndex];
+      const src = state.customArtMap[sp.id];
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = `spread-${pad2(sp.id)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    /* ==========================================================================
+       9. OK-TO-WAKE RUBY (#C82829) TO EMERALD (#2E8B57) NIGHT WATCH LANTERN
+       ========================================================================== */
+    const nightWatchEl = document.getElementById("night-watch-screen");
+    let nightWatchInterval = null;
+
+    function applyNightWatchVisualState(mode) {
+      const isEmerald = mode === "emerald";
+      const mainHex = isEmerald ? "#2E8B57" : "#C82829";
+      const innerHex = isEmerald ? "#7CE0A6" : "#E85D4A";
+      const glassFill = isEmerald ? "#0D2B1B" : "#3B0B0C";
+
+      document.getElementById("nw-stop-core").setAttribute("stop-color", mainHex);
+      document.getElementById("nw-stop-mid").setAttribute("stop-color", mainHex);
+      document.getElementById("nw-glass-body").setAttribute("fill", glassFill);
+      document.getElementById("nw-lantern-coal").setAttribute("fill", mainHex);
+      document.getElementById("nw-lantern-inner").setAttribute("fill", innerHex);
+
+      const heading = document.getElementById("nw-status-heading");
+      const sub = document.getElementById("nw-status-sub");
+
+      if (isEmerald) {
+        heading.textContent = "Green means morning cuddles!";
+        heading.style.color = "#8CD1A8";
+        sub.textContent = "You can bring your pillow and leap right up onto Baba's ledge.";
+        sub.style.color = "#5E9E79";
+      } else {
+        heading.textContent = "Red means every bed in the den is resting.";
+        heading.style.color = "#D8955B";
+        sub.textContent = "Baba's ledge is resting. The orchard is resting. Your cozy nest is resting.";
+        sub.style.color = "#9C683E";
+      }
+    }
+
+    function evaluateNightWatchClock() {
+      const now = new Date();
+      const hh = pad2(now.getHours());
+      const mm = pad2(now.getMinutes());
+      document.getElementById("nw-clock-readout").textContent =
+        `${hh}:${mm} • Wake ${state.wakeTimeStr}`;
+
+      if (state.nightWatchPreviewOverride) {
+        applyNightWatchVisualState(state.nightWatchPreviewOverride);
+        return;
+      }
+
+      const [wakeH, wakeM] = state.wakeTimeStr.split(":").map(Number);
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const wakeMins = wakeH * 60 + wakeM;
+
+      // Morning window: from wake time up to 3 hours after wake time
+      const diff = (nowMins - wakeMins + 1440) % 1440;
+      const isWakeWindow = diff >= 0 && diff < 180;
+      applyNightWatchVisualState(isWakeWindow ? "emerald" : "ruby");
+    }
+
+    function openNightWatchScreen() {
+      closeDrawer();
+      state.nightWatchPreviewOverride = null;
+      nightWatchEl.classList.remove("hidden");
+      nightWatchEl.classList.add("flex");
+      evaluateNightWatchClock();
+      clearInterval(nightWatchInterval);
+      nightWatchInterval = setInterval(evaluateNightWatchClock, 5000);
+    }
+
+    function closeNightWatchScreen() {
+      nightWatchEl.classList.add("hidden");
+      nightWatchEl.classList.remove("flex");
+      clearInterval(nightWatchInterval);
+    }
+
+    document.getElementById("btn-open-lantern").addEventListener("click", openNightWatchScreen);
+    document.getElementById("btn-exit-lantern").addEventListener("click", closeNightWatchScreen);
+    document.getElementById("wake-time-input").addEventListener("change", (e) => {
+      state.wakeTimeStr = e.target.value || "07:00";
+      evaluateNightWatchClock();
+    });
+
+    document.getElementById("btn-preview-ruby").addEventListener("click", () => {
+      state.nightWatchPreviewOverride = "ruby";
+      evaluateNightWatchClock();
+    });
+
+    document.getElementById("btn-preview-emerald").addEventListener("click", () => {
+      state.nightWatchPreviewOverride = "emerald";
+      evaluateNightWatchClock();
+    });
+
+    /* ==========================================================================
+       10. INITIALIZE STORYBOOK ON WINDOW LOAD
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      buildSpreadJumpGrid();
+      activePlane.innerHTML = buildSpreadPlaneHTML(SPREADS[0]);
+      updateCircadianTelemetryAndVeil();
+      updateClockReadout(0);
+      probeDefaultStoryAudio();
+      probeLocalSpreadArtwork(1);
+      probeLocalSpreadArtwork(2);
+    });
+  </script>
+</body>
+</html>

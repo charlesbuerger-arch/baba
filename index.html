@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#090605" />
+  <title>FOREST TALES — Baba Lion and His Little Lion</title>
+
+  <style>
+    /* ==========================================================================
+       ZERO-DEPENDENCY CIRCADIAN OLED & 3D COTTON-RAG FLIPBOOK ARCHITECTURE
+       Compiled by the 12-Member Council of Awe, Science & Craft
+       ========================================================================== */
+    :root {
+      --void: #070404;
+      --bronze-hairline: rgba(196, 146, 82, 0.26);
+      --ruby-coal: #C82829;
+      --emerald-wake: #2E8B57;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --font-story: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+      --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--void);
+      color: #F2CF97;
+      overflow: hidden;
+      font-family: var(--font-story);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    #app-viewport {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #140c09 0%, #070404 76%);
+    }
+
+    #book-shell {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #120C09;
+      perspective: 1650px;
+      transform-style: preserve-3d;
+    }
+
+    @media (min-width: 520px) {
+      #book-shell {
+        width: 100%;
+        max-width: 446px;
+        height: 95dvh;
+        max-height: 940px;
+        aspect-ratio: 9 / 19.5;
+        border-radius: 34px;
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.94),
+          0 0 0 1px rgba(196, 146, 82, 0.22),
+          inset 0 0 28px rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    #spread-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .spread-plane {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0% 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .curl-forward-out  { z-index: 30; animation: pageCurlForwardOut  650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards; }
+    .curl-forward-in   { z-index: 20; animation: pageCurlForwardIn   650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards; }
+    .curl-backward-in  { z-index: 30; animation: pageCurlBackwardIn  650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards; }
+    .curl-backward-out { z-index: 20; animation: pageCurlBackwardOut 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards; }
+
+    @keyframes pageCurlForwardOut {
+      0%   { transform: rotateY(0deg) translateZ(0px); filter: brightness(1); }
+      32%  { filter: brightness(0.91); }
+      88%  { opacity: 0.96; }
+      100% { transform: rotateY(-108deg) translateZ(2px); opacity: 0; filter: brightness(0.54); }
+    }
+    @keyframes pageCurlForwardIn {
+      0%   { transform: scale(0.992); filter: brightness(0.64); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    @keyframes pageCurlBackwardIn {
+      0%   { transform: rotateY(-106deg) translateZ(2px); opacity: 0.32; filter: brightness(0.60); }
+      100% { transform: rotateY(0deg) translateZ(0px); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes pageCurlBackwardOut {
+      0%   { transform: scale(1); filter: brightness(1); }
+      100% { transform: scale(0.992); filter: brightness(0.68); }
+    }
+
+    #spine-shadow-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(5,3,2,0.86) 0%, rgba(9,5,4,0.46) 16%, rgba(12,7,5,0.14) 44%, rgba(0,0,0,0) 74%);
+    }
+    .spine-shadow-active { animation: spineCreaseSweep 650ms cubic-bezier(0.42, 0.08, 0.22, 1.0) forwards; }
+    @keyframes spineCreaseSweep {
+      0%   { opacity: 0.14; transform: translateX(40%); }
+      32%  { opacity: 0.88; }
+      88%  { opacity: 0.24; }
+      100% { opacity: 0; transform: translateX(-25%); }
+    }
+
+    .book-spine-gutter {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 22px;
+      z-index: 26;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(4,2,2,0.74) 0%, rgba(24,15,10,0.22) 45%, rgba(196,146,82,0.05) 75%, rgba(0,0,0,0) 100%);
+    }
+
+    .cotton-paper-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      pointer-events: none;
+      opacity: 0.085;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+    }
+
+    .spread-root { position: relative; width: 100%; height: 100%; }
+
+    .illustration-band {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 73%;
+      overflow: hidden;
+    }
+
+    .svg-plate-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Shaun Tan Atmospheric Bleed-Mat Framing for 3:2 Landscape Painted Plates */
+    .painted-mat-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .painted-ambient-bleed {
+      position: absolute;
+      inset: -14%;
+      width: 128%;
+      height: 128%;
+      object-fit: cover;
+      filter: blur(26px) saturate(0.92) brightness(0.56);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .painted-hero-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(28px + var(--safe-top)) 0 22px 0;
+    }
+
+    .painted-hero-img {
+      width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.92) 7%, #000 14%, #000 86%, rgba(0,0,0,0.92) 93%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.92) 7%, #000 14%, #000 86%, rgba(0,0,0,0.92) 93%, transparent 100%);
+    }
+
+    .painted-hero-img.portrait-cover {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      object-position: center 34%;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    /* Responsive framing for wide/short embeds (Netlify preview box, landscape tablets, Google Sites blocks) */
+    @media (min-aspect-ratio: 9/10), (max-height: 540px) {
+      .painted-hero-img.portrait-cover {
+        object-fit: contain;
+        padding: calc(24px + var(--safe-top)) 0 12px 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.94) 6%, #000 12%, #000 88%, rgba(0,0,0,0.94) 94%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.94) 6%, #000 12%, #000 88%, rgba(0,0,0,0.94) 94%, transparent 100%);
+      }
+    }
+
+    @media (max-height: 540px) {
+      .illustration-band { height: 64%; }
+      #touch-layer { height: 64%; }
+      .vellum-band {
+        height: 37%;
+        min-height: 86px;
+        padding: 6px 14px calc(33px + var(--safe-bottom)) 16px;
+      }
+      #story-progress-track { bottom: max(37%, 86px); }
+      .prose-xl, .prose-lg, .prose-md, .prose-sm { font-size: 12.6px; line-height: 1.34; }
+      .coreg-whisper { padding-top: 4px; margin-top: 3px; font-size: 10.2px; }
+      #whisper-hud { padding: 3px 10px calc(4px + var(--safe-bottom)); }
+      .hud-btn { padding: 3px 7px; font-size: 10.2px; }
+      #top-whisper-bar { padding: calc(5px + var(--safe-top)) 10px 0; }
+    }
+
+    .circadian-plate-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .plate-bottom-feather {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 22%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .vellum-band {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 29.5%;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--bronze-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 20px calc(48px + var(--safe-bottom)) 22px;
+      z-index: 25;
+      box-shadow: 0 -16px 36px rgba(5, 3, 2, 0.72);
+    }
+
+    #story-progress-track {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 29.5%;
+      height: 2px;
+      z-index: 27;
+      background: rgba(196, 146, 82, 0.08);
+      pointer-events: none;
+    }
+
+    #story-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(200, 40, 41, 0.65), rgba(226, 151, 59, 0.85));
+      transition: width 260ms linear;
+    }
+
+    .vellum-scroll {
+      overflow-y: auto;
+      margin: auto 0;
+      max-height: 100%;
+      padding-right: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .vellum-scroll::-webkit-scrollbar { display: none; }
+
+    .story-prose { margin: 0; font-family: var(--font-story); letter-spacing: 0.006em; }
+    .prose-xl { font-size: 17.5px; line-height: 1.52; }
+    .prose-lg { font-size: 16.0px; line-height: 1.47; }
+    .prose-md { font-size: 14.4px; line-height: 1.42; }
+    .prose-sm { font-size: 13.5px; line-height: 1.38; }
+
+    .pause-cue {
+      display: block;
+      margin: 7px 0;
+      font-style: italic;
+      opacity: 0.76;
+      font-size: 0.92em;
+    }
+
+    .cover-card-inner { margin: auto 0; text-align: center; padding: 2px 0; }
+    .cover-kicker { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em; opacity: 0.68; margin-bottom: 5px; }
+    .cover-title { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.2; }
+    .cover-sub { margin: 4px 0 0; font-style: italic; font-size: 16px; opacity: 0.9; }
+    .cover-hint { margin: 8px 0 0; font-size: 12px; opacity: 0.62; }
+
+    .coreg-whisper {
+      padding-top: 7px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(196, 146, 82, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.2px;
+      font-style: italic;
+      opacity: 0.74;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .coreg-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    @keyframes rubyBreath {
+      0%, 100% { opacity: 0.72; transform: scale(0.97); }
+      50%      { opacity: 1.00; transform: scale(1.05); }
+    }
+    .ruby-lantern-breath { transform-box: fill-box; transform-origin: center; animation: rubyBreath 8.33s ease-in-out infinite; }
+
+    @keyframes breathBorderGlow {
+      0%, 100% { border-top-color: rgba(196, 146, 82, 0.22); }
+      50%      { border-top-color: rgba(218, 152, 74, 0.65); }
+    }
+    .breath-paced { animation: breathBorderGlow 8.33s ease-in-out infinite; }
+
+    @keyframes starTwinkleSlow {
+      0%, 100% { opacity: 0.52; transform: scale(0.93); }
+      50%      { opacity: 0.98; transform: scale(1.07); }
+    }
+    .turquoise-star-pulse { transform-box: fill-box; transform-origin: center; animation: starTwinkleSlow 7.6s ease-in-out infinite; }
+
+    #top-whisper-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 32;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + var(--safe-top)) 14px 0;
+      pointer-events: none;
+    }
+    .telemetry-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(9, 6, 5, 0.48);
+      border: 1px solid rgba(196, 146, 82, 0.18);
+      color: rgba(232, 186, 126, 0.68);
+    }
+
+    #touch-layer {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 73%;
+      z-index: 28;
+      cursor: pointer;
+    }
+    #cover-tap-prompt {
+      position: absolute;
+      bottom: 16px; right: 16px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(14, 9, 7, 0.74);
+      border: 1px solid rgba(218, 154, 72, 0.38);
+      color: #F2CF97;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      animation: rubyBreath 4.2s ease-in-out infinite;
+    }
+
+    #act3-ember-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 38%, rgba(16, 7, 5, 0.56), rgba(6, 3, 2, 0.96));
+      opacity: 0;
+      transition: opacity 900ms ease;
+    }
+
+    #whisper-hud {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 6px 12px calc(7px + var(--safe-bottom));
+      background: linear-gradient(to top, rgba(7,4,3,0.94) 0%, rgba(7,4,3,0.5) 75%, rgba(7,4,3,0) 100%);
+    }
+    .hud-group { display: flex; align-items: center; gap: 4px; }
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.015em;
+      color: rgba(218, 170, 110, 0.82);
+      background: rgba(24, 15, 11, 0.68);
+      border: 1px solid rgba(196, 146, 82, 0.2);
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .hud-btn:hover, .hud-btn:active { color: #F2CF97; border-color: rgba(218, 170, 110, 0.44); background: rgba(38, 23, 16, 0.88); }
+    .hud-btn.active-pill { color: #F2CF97; background: rgba(145, 42, 36, 0.4); border-color: rgba(200, 40, 41, 0.58); }
+    .hud-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .hud-mono { font-family: var(--font-mono); font-size: 10px; }
+
+    /* Caregiver Studio Drawer */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 3, 2, 0.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .caregiver-sheet {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      max-height: 88%;
+      overflow-y: auto;
+      background: #130C09;
+      border-top: 1px solid rgba(196, 146, 82, 0.35);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+      transform: translateY(104%);
+      transition: transform 290ms cubic-bezier(0.22, 1, 0.36, 1);
+      color: #E7BC7F;
+      font-family: var(--font-ui);
+    }
+    .drawer-backdrop.open .caregiver-sheet { transform: translateY(0%); }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(196, 146, 82, 0.18);
+    }
+    .sheet-title { margin: 0; font-size: 15.5px; font-weight: 600; color: #F2CF97; }
+    .sheet-sub { margin: 3px 0 0; font-size: 11.5px; color: rgba(224, 178, 120, 0.65); }
+
+    .close-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 146, 82, 0.28);
+      background: rgba(34, 21, 15, 0.8);
+      color: #F2CF97;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    .studio-card {
+      padding: 13px;
+      margin-bottom: 11px;
+      border-radius: 16px;
+      background: #1A110D;
+      border: 1px solid rgba(196, 146, 82, 0.18);
+    }
+    .studio-card.ruby-accent { border-color: rgba(200, 40, 41, 0.38); }
+    .card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card-row:last-child { margin-bottom: 0; }
+    .card-label { font-size: 13px; font-weight: 600; color: #F2CF97; }
+    .card-help { margin: 0 0 9px; font-size: 11.5px; line-height: 1.45; color: rgba(226, 180, 122, 0.68); }
+
+    .pill-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(45, 28, 18, 0.85);
+      border: 1px solid rgba(196, 146, 82, 0.28);
+      color: #E5B97B;
+    }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .btn-studio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 11.8px;
+      font-weight: 500;
+      color: #F2CF97;
+      text-decoration: none;
+      background: rgba(58, 36, 23, 0.72);
+      border: 1px solid rgba(196, 146, 82, 0.3);
+      cursor: pointer;
+    }
+    .btn-studio.ruby { background: #7A1B1B; border-color: rgba(226, 88, 80, 0.45); }
+    .btn-studio.active { background: rgba(46, 139, 87, 0.28); border-color: rgba(78, 186, 125, 0.55); color: #AEE6C4; }
+
+    .archive-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .archive-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #120B08;
+      border: 1px solid rgba(196, 146, 82, 0.2);
+      color: #EBC288;
+      text-decoration: none;
+      font-size: 11.8px;
+    }
+    .archive-link:hover { border-color: rgba(218, 170, 110, 0.48); background: #1E130D; }
+    .archive-tag { font-family: var(--font-mono); font-size: 9.5px; opacity: 0.7; }
+
+    .time-input {
+      background: #0F0907;
+      border: 1px solid rgba(196, 146, 82, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      color: #F2CF97;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .jump-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+    .jump-btn {
+      padding: 6px 0;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #110A08;
+      color: rgba(226, 180, 122, 0.72);
+      border: 1px solid rgba(196, 146, 82, 0.2);
+      cursor: pointer;
+    }
+    .jump-btn.current { background: rgba(138, 76, 36, 0.58); color: #F6DCAA; border-color: rgba(224, 155, 69, 0.65); }
+    .jump-btn.has-paint { border-bottom: 2px solid rgba(200, 40, 41, 0.68); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(232, 188, 132, 0.82);
+      padding: 5px 0;
+      cursor: pointer;
+    }
+
+    /* Full-Screen OLED OK-to-Wake Night Watch Lantern (#090605) */
+    #night-watch-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 75;
+      background-color: #090605;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(24px + var(--safe-top)) 24px calc(24px + var(--safe-bottom));
+      text-align: center;
+    }
+    .nw-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nw-lantern-wrap { width: 224px; height: 280px; display: flex; align-items: center; justify-content: center; }
+    .nw-heading { font-family: var(--font-story); font-size: 20px; color: #D8955B; margin: 8px 0 0; letter-spacing: 0.02em; }
+    .nw-sub { font-family: var(--font-story); font-style: italic; font-size: 14px; color: #9C683E; margin: 6px 0 0; max-width: 280px; line-height: 1.45; }
+
+    #gentle-toast {
+      position: absolute;
+      top: calc(14px + var(--safe-top));
+      left: 14px; right: 14px;
+      z-index: 90;
+      background: rgba(19, 11, 8, 0.95);
+      border: 1px solid rgba(196, 146, 82, 0.42);
+      color: #ECC286;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
+      transform: translateY(-22px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 240ms ease;
+    }
+    #gentle-toast.visible { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="app-viewport">
+    <main id="book-shell" aria-label="FOREST TALES Interactive Bedtime Flipbook">
+
+      <audio id="narration-audio" preload="auto"></audio>
+      <div id="gentle-toast" role="status" aria-live="polite"></div>
+
+      <div id="spread-stage">
+        <div id="incoming-plane" class="spread-plane hidden"></div>
+        <div id="active-plane" class="spread-plane"></div>
+      </div>
+
+      <div id="spine-shadow-overlay"></div>
+      <div class="book-spine-gutter"></div>
+      <div class="cotton-paper-grain"></div>
+      <div id="story-progress-track"><div id="story-progress-fill"></div></div>
+      <div id="act3-ember-veil"></div>
+
+      <div id="top-whisper-bar">
+        <span id="telemetry-badge" class="telemetry-pill">01 / 24 • 2200K</span>
+        <span id="clock-badge" class="telemetry-pill">00:00 / 10:22</span>
+      </div>
+
+      <div id="touch-layer" title="Tap right to turn forward, left spine to turn back">
+        <div id="cover-tap-prompt">
+          <span>Tap to open &amp; listen</span>
+          <span aria-hidden="true">&rarr;</span>
+        </div>
+      </div>
+
+      <nav id="whisper-hud" aria-label="Storybook Controls">
+        <div class="hud-group">
+          <button id="btn-prev" class="hud-btn" aria-label="Previous Spread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="btn-next" class="hud-btn" aria-label="Next Spread">
+            <span id="hud-page-num" class="hud-mono">01/24</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <button id="btn-read-along" class="hud-btn" aria-label="Toggle Read-Along Narration">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          <span id="label-read-along">Read-Along</span>
+        </button>
+
+        <button id="btn-shhh" class="hud-btn active-pill" aria-label="Toggle Cotton Paper Shhh Sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>Shhh</span>
+        </button>
+
+        <button id="btn-autodrift" class="hud-btn active-pill" aria-label="Toggle Act III Auto-Drift">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Drift</span>
+        </button>
+
+        <button id="btn-drawer" class="hud-btn" aria-label="Open Caregiver Studio, Library & Lantern">
+          <svg viewBox="0 0 24 24" fill="#D9534F"><path d="M9 2h6l1 3H8l1-3zm-2 5h10l1.5 9.5a2 2 0 0 1-1.97 2.32H7.47a2 2 0 0 1-1.97-2.32L7 7zm3 13h4v2h-4v-2z"/></svg>
+        </button>
+      </nav>
+
+      <!-- CAREGIVER STUDIO, ARCHIVE LIBRARY & LANTERN DRAWER -->
+      <div id="caregiver-drawer" class="drawer-backdrop" aria-hidden="true">
+        <div class="caregiver-sheet" role="dialog" aria-label="Caregiver Bedtime Studio">
+          <div class="sheet-header">
+            <div>
+              <h2 class="sheet-title">Caregiver Bedtime Studio</h2>
+              <p class="sheet-sub">Dual editions, 10:22 synced audio, source library &amp; Night Watch</p>
+            </div>
+            <button id="btn-close-drawer" class="close-btn" aria-label="Close Studio">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="studio-card">
+            <div class="card-row">
+              <span class="card-label">Storybook Edition</span>
+              <span id="edition-pill" class="pill-status">24-Spread Audio</span>
+            </div>
+            <p class="card-help">Switch between the 10:22 audio-synced edition and Uncle Oakhart's 6-spread painted read-aloud edition.</p>
+            <div class="action-row">
+              <button id="btn-mode-24" class="btn-studio active">24-Spread Audio (10:22)</button>
+              <button id="btn-mode-6" class="btn-studio">6-Spread Painted Evening</button>
+            </div>
+          </div>
+
+          <div class="studio-card ruby-accent">
+            <div class="card-row">
+              <span class="card-label">OK-to-Wake Doorway Lantern</span>
+              <button id="btn-open-lantern" class="btn-studio ruby">Open Night Watch</button>
+            </div>
+            <div class="card-row" style="font-size:12px; color:rgba(226,180,122,0.78);">
+              <label for="wake-time-input">Morning Emerald Wake Time:</label>
+              <input id="wake-time-input" type="time" value="07:00" class="time-input" />
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div class="card-row">
+              <span class="card-label">10:22 Master Narration Track</span>
+              <span id="audio-status-pill" class="pill-status">Loading Story.mp3...</span>
+            </div>
+            <p class="card-help">Bundled right beside this page (<code>./Story.mp3</code>). You can also load an alternate track or test foley:</p>
+            <div class="action-row">
+              <label class="btn-studio">
+                <span>Load Local Audio</span>
+                <input id="input-audio-file" type="file" accept="audio/*" class="hidden" />
+              </label>
+              <button id="btn-test-shhh" class="btn-studio">Test -24 LUFS "Shhh"</button>
+            </div>
+          </div>
+
+          <!-- Bundled Reference Documents & Source Archive -->
+          <div class="studio-card">
+            <div class="card-row">
+              <span class="card-label">Bundled Documents &amp; Source Archive</span>
+              <span class="pill-status">Included</span>
+            </div>
+            <p class="card-help">Every source specification, storybook PDF, character turnaround, and audio master is packaged inside this container:</p>
+            <div class="archive-list">
+              <a class="archive-link" href="./docs/Baba-Lion-Design-Specification.pdf" target="_blank" rel="noopener">
+                <span>Master Production Specification (29 pp.)</span>
+                <span class="archive-tag">PDF &rarr;</span>
+              </a>
+              <a class="archive-link" href="./docs/Baba-Lion-Evening-Edition.pdf" target="_blank" rel="noopener">
+                <span>Evening Edition Illustrated Storybook (5 pp.)</span>
+                <span class="archive-tag">PDF &rarr;</span>
+              </a>
+              <a class="archive-link" href="./assets/uncle-oakhart-turnaround.jpg" target="_blank" rel="noopener">
+                <span>Uncle Oakhart 6-Panel Character Reference</span>
+                <span class="archive-tag">JPG &rarr;</span>
+              </a>
+              <a class="archive-link" href="./Story.mp3" download="Baba-Lion-Story.mp3">
+                <span>Master Bedtime Narration Audio (10:22)</span>
+                <span class="archive-tag">MP3 &darr;</span>
+              </a>
+              <a class="archive-link" href="./docs/original-prototype.html" target="_blank" rel="noopener">
+                <span>Original Single-File HTML Prototype</span>
+                <span class="archive-tag">HTML &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div class="card-row">
+              <span class="card-label">Painted Illustration Plates</span>
+              <span id="art-layer-status" class="pill-status">Painted Plate 1</span>
+            </div>
+            <div class="action-row">
+              <label class="btn-studio">
+                <span>Hot-Swap Extra Plates</span>
+                <input id="input-art-files" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+              <button id="btn-copy-prompt" class="btn-studio">Copy Spread Prompt</button>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <label class="toggle-row">
+              <span>Toddler Tap-Lock (ignore accidental page taps)</span>
+              <input id="toggle-tap-lock" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Show Parent Co-Regulation Whisper</span>
+              <input id="toggle-coreg-line" type="checkbox" checked />
+            </label>
+            <div style="margin-top:8px; font-size:11.5px; color:rgba(226,180,122,0.72);">Jump to Spread (red underline = bundled painted plate):</div>
+            <div id="spread-jump-grid" class="jump-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL-SCREEN OLED OK-TO-WAKE NIGHT WATCH LANTERN -->
+      <section id="night-watch-screen" class="hidden" aria-label="OK-to-Wake Doorway Lantern">
+        <div class="nw-top">
+          <span id="nw-clock-readout" class="telemetry-pill">Night Watch • Wake 07:00</span>
+          <button id="btn-exit-lantern" class="hud-btn">Return to Book</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="nw-lantern-wrap">
+            <svg viewBox="0 0 240 300" style="width:100%; height:100%; overflow:visible;">
+              <defs>
+                <radialGradient id="nw-ruby-halo" cx="50%" cy="52%" r="50%">
+                  <stop id="nw-stop-core" offset="0%" stop-color="#C82829" stop-opacity="0.72" />
+                  <stop id="nw-stop-mid" offset="48%" stop-color="#C82829" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#090605" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="120" cy="160" r="122" fill="url(#nw-ruby-halo)" class="ruby-lantern-breath" />
+              <circle cx="120" cy="48" r="14" fill="none" stroke="#6E4E2E" stroke-width="4" />
+              <path d="M84 86 L120 58 L156 86 Z" fill="#4B331D" stroke="#7A5734" stroke-width="1.5" />
+              <rect x="76" y="86" width="88" height="8" rx="3" fill="#5D4024" />
+              <polygon id="nw-glass-body" points="82,94 158,94 168,214 72,214" fill="#3B0B0C" stroke="#785432" stroke-width="2" />
+              <line x1="104" y1="94" x2="98" y2="214" stroke="#614226" stroke-width="1.5" opacity="0.75" />
+              <line x1="136" y1="94" x2="142" y2="214" stroke="#614226" stroke-width="1.5" opacity="0.75" />
+              <ellipse id="nw-lantern-coal" cx="120" cy="172" rx="26" ry="34" fill="#C82829" class="ruby-lantern-breath" />
+              <ellipse id="nw-lantern-inner" cx="120" cy="175" rx="12" ry="16" fill="#E85D4A" opacity="0.82" class="ruby-lantern-breath" />
+              <rect x="66" y="214" width="108" height="12" rx="4" fill="#543920" stroke="#7A5734" stroke-width="1.2" />
+              <rect x="52" y="228" width="136" height="10" rx="4" fill="#24140E" />
+            </svg>
+          </div>
+          <p id="nw-status-heading" class="nw-heading">Red means every bed in the den is resting.</p>
+          <p id="nw-status-sub" class="nw-sub">Baba's ledge is resting. The orchard is resting. Your cozy nest is resting.</p>
+        </div>
+
+        <div class="action-row" style="justify-content:center;">
+          <button id="btn-preview-ruby" class="btn-studio ruby">Ruby Night (#C82829)</button>
+          <button id="btn-preview-emerald" class="btn-studio active">Preview Morning Green (#2E8B57)</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const MASTER_DURATION_SEC = 622.5;
+    const GLOBAL_STYLE = "Vertical 9:16 mobile storybook illustration, needle-felted merino wool characters in an Eyvind Earle, Mary Blair, Shaun Tan, and Hayao Miyazaki matte gouache and 300gsm pressed-cotton watercolor world. Upper 68% focal area; lower 32% quiet dark-value resting texture. Zero CGI gloss, zero pure white, zero black outlines.";
+
+    const SPREADS_24 = [
+      { id: 1, plateSlot: 1, cct: 2200, start: 0.0, end: 0.0, ground: "#120C09", mid: "#2A1B12", rim: "#D89A48", accent: "#C82829", card: "#17100B", ink: "#F2CF97", veil: "rgba(34, 16, 8, 0.14)", isCover: true, subtitle: "Tap the cover to open Uncle Oakhart's book...", text: "FOREST TALES: Baba Lion and His Little Lion", cue: "Let's open Uncle Oakhart's book together and get cozy.", prompt: `${GLOBAL_STYLE} 2200K twilight cedar porch study: Uncle Oakhart reading FOREST TALES beside a ruby lantern with Little Lion on a moss-green cushion.` },
+      { id: 2, plateSlot: 2, cct: 2180, start: 0.0, end: 10.7, ground: "#101713", mid: "#2D2235", rim: "#E09B45", accent: "#175940", card: "#15100D", ink: "#F0CC93", veil: "rgba(30, 18, 10, 0.16)", text: "High above the whispering orchard, where tall green cypress trees touch the edge of the evening sky, lived Baba Lion and his Little Lion.", cue: "Settle shoulder-to-shoulder beside your child as the orchard opens.", prompt: `${GLOBAL_STYLE} 2180K twilight ridge with Baba Lion and Little Lion walking side by side beneath towering cypress trees.` },
+      { id: 3, cct: 2150, start: 10.7, end: 37.5, ground: "#140E0A", mid: "#382115", rim: "#E39A3E", accent: "#C93B2B", card: "#160F0B", ink: "#EFC88E", text: "All afternoon and into the golden dusk, their courtyard was full of the best sounds in the world. There was the soft clink of tiny tea glasses on a brass tray. There was the sweet smell of sliced apples, warm flatbread, and wild honey. There were voices laughing, gentle hands ruffling Little Lion's soft mane, and warm laps everywhere he turned.", cue: "Lightly stroke your child's hair once on 'ruffling Little Lion's soft mane.'", prompt: `${GLOBAL_STYLE} 2150K sandstone courtyard dusk with brass tray, ruby tea glasses, apples, flatbread, honey, and pride elders.` },
+      { id: 4, cct: 2150, start: 37.5, end: 50.6, ground: "#140D09", mid: "#3B2214", rim: "#E2973B", accent: "#D96B27", card: "#160F0A", ink: "#EFC78C", text: "Little Lion loved being right in the middle of his pride. He had fast paws, bright curious eyes, and a brave beating heart that never wanted to miss a single moment.", cue: "Validate curiosity warmly without scolding bedtime energy.", prompt: `${GLOBAL_STYLE} 2150K amber dusk low-angle portrait of Little Lion mid-trot on terracotta tiles encircled by his pride.` },
+      { id: 5, cct: 2100, start: 50.6, end: 62.0, ground: "#130D18", mid: "#3D213B", rim: "#DF8B38", accent: "#E06D28", card: "#150E11", ink: "#ECC286", text: "Even when the sun tucked itself like a ripe apricot behind the purple mountains, Little Lion's paws still wanted to trot, and his ears still wanted to listen.", cue: "Let the soft 'shhh' turn echo the sun tucking behind the mountains.", prompt: `${GLOBAL_STYLE} 2100K Mary Blair sunset: ripe apricot sun nestled behind velvet-purple mountains as Little Lion listens.` },
+      { id: 6, cct: 2080, start: 62.0, end: 85.1, ground: "#110E17", mid: "#2B2136", rim: "#D6893A", accent: "#5C2A52", card: "#140D0E", ink: "#EAC083", text: "Baba Lion smiled, walked over in the soft twilight, and rested one big, warm, steady paw right between Little Lion's shoulders. 'Listen closely,' Baba Lion murmured, his voice deep and rumbling like distant summer thunder. 'Do you hear that?'", cue: "Rest a warm flat palm gently between your child's shoulder blades.", prompt: `${GLOBAL_STYLE} 2080K twilight two-shot: cloaked Baba Lion resting one broad golden paw between Little Lion's shoulders.` },
+      { id: 7, cct: 2050, start: 85.1, end: 110.0, ground: "#0F1318", mid: "#1F2A33", rim: "#C9853E", accent: "#7A8B99", card: "#120E0D", ink: "#E7BC7F", text: "Little Lion tilted his head. Out in the orchard, the noisy daytime sparrows had tucked their beaks beneath their wings. The silver stream had slowed its rushing splash into a low, sleepy purr over smooth river stones. Even the wind had folded its big wings, and lain down in the tall grass.", cue: "Hold two quiet seconds after 'tall grass' to listen to the room together.", prompt: `${GLOBAL_STYLE} 2050K orchard nocturne: three sleeping felted sparrows, silver stream over smooth stones, Little Lion tilting his head.` },
+      { id: 8, plateSlot: 3, cct: 2020, start: 110.0, end: 137.9, ground: "#110D0C", mid: "#291C18", rim: "#CA8138", accent: "#C82829", card: "#140D0A", ink: "#E5B97B", veil: "rgba(38, 16, 10, 0.22)", text: "'Every strong creature in the valley has two jobs,' Baba Lion said softly. 'In the golden light, our job is to run and laugh and stay right in the middle of the pack. And when the ruby lantern lights up at night, our job is to rest in our own cozy nest, so tomorrow's strength can grow inside our bones.'", cue: "Frames nighttime rest positively as growing tomorrow's strength.", prompt: `${GLOBAL_STYLE} 2020K deep warm twilight: carrying the glowing ruby lantern inward toward the warm open timber doorway.` },
+      { id: 9, plateSlot: 4, cct: 1980, start: 137.9, end: 159.5, ground: "#100908", mid: "#281311", rim: "#C46A33", accent: "#C82829", card: "#130B09", ink: "#E3B476", veil: "rgba(44, 16, 10, 0.26)", text: "Together, they padded softly into the quiet sleeping den. Right beside the doorway sat a small glass lantern. Baba Lion touched its rim, and a gentle, dim ruby-red glow warmed the shadows, soft as a single coal after a campfire has stopped crackling.", cue: "Crosses below 2000K into dim single-coal ruby lantern light.", prompt: `${GLOBAL_STYLE} 1980K indoor cedar den lit by a dim single-coal ruby lantern (#C82829) beside the cozy knitted nest.` },
+      { id: 10, cct: 1950, start: 159.5, end: 184.7, ground: "#0F0908", mid: "#241210", rim: "#BC6330", accent: "#C82829", card: "#120A08", ink: "#E0B072", text: "'Watch this lantern,' Baba said warmly. 'All through the quiet night, while the moon sails across the roof, this lantern glows ruby red. Red means every bed in the den is resting. Baba's ledge is resting. The orchard is resting. Your cozy nest is resting.'", cue: "Read the four 'is resting' lines in a slow, reassuring lullaby cadence.", prompt: `${GLOBAL_STYLE} 1950K nocturnal den sanctuary with steady dim ruby lantern, crescent moon in arched window, Baba's ledge, and round nest.` },
+      { id: 11, cct: 1980, start: 184.7, end: 199.1, ground: "#101512", mid: "#24352B", rim: "#D99646", accent: "#2E8B57", card: "#13100C", ink: "#E4B678", text: "'And when morning arrives, this light turns soft emerald green. And green means you can bring your pillow, leap right up onto Baba's ledge, and wake me for morning cuddles.'", cue: "Pairs staying in bed under ruby light with joyful morning cuddles.", prompt: `${GLOBAL_STYLE} 1980K dark-bordered morning cloud vignette: emerald-green doorway lantern (#2E8B57) and Little Lion leaping with pillow.` },
+      { id: 12, cct: 1950, start: 199.1, end: 239.4, ground: "#0F0A08", mid: "#261611", rim: "#C16E35", accent: "#B83228", card: "#120B09", ink: "#DFB071", text: "Little Lion looked at his own sleeping nest. Earlier, when the den grew quiet in the dark, Little Lion sometimes woke up, wondered where everyone had gone, and padded over to climb onto Baba's sleeping ledge, pushing and burrowing sideways with all four paws until Baba Lion had only one tiny corner left for his tail. Baba Lion chuckled softly. 'Tonight,' he whispered, 'we are going to build your nest the way the mountain kings build theirs, so your bed hugs you back all night long.'", cue: "Share a warm, shame-free smile on 'one tiny corner left for his tail.'", prompt: `${GLOBAL_STYLE} 1950K dim ember two-tier plate: memory cloud of cub sprawled sideways leaving one corner for Baba's tail.` },
+      { id: 13, cct: 1930, start: 239.4, end: 264.1, ground: "#0E0908", mid: "#25150F", rim: "#BE6B33", accent: "#B54A2A", card: "#120A08", ink: "#DDAC6E", text: "First, Baba Lion rolled a firm, soft bolster cushion right along the side of Little Lion's nest, forming a snug, curving wall. Little Lion curled down on his side and pressed his back gently against that ridge. It did not slide away. It held him steady and snug, like the warm curve of a canyon wall.", cue: "Invite your child to feel the steady mattress or bolster behind their back.", prompt: `${GLOBAL_STYLE} 1930K tactile overhead close-up of Little Lion pressing his back against a curved terracotta woven bolster ridge.` },
+      { id: 14, cct: 1920, start: 264.1, end: 293.1, ground: "#0E0908", mid: "#23140F", rim: "#BA6A34", accent: "#A8643B", card: "#110A08", ink: "#DCAA6C", text: "Next, Baba Lion took off his own soft cotton cloak, the one that smelled like sun-warmed cedarwood, evening tea, and Baba himself, and stretched it smoothly right over Little Lion's pillow. 'My cloak stays on watch right under your cheek all night,' Baba whispered. 'Even with your eyes closed, whenever you breathe in, you know I am right near you.'", cue: "Invite one slow, comforting nasal breath against their soft pillow.", prompt: `${GLOBAL_STYLE} 1920K candle-ember close-up: uncloaked Baba Lion smoothing his oatmeal-cedar cotton cloak over Little Lion's pillow.` },
+      { id: 15, cct: 1900, start: 293.1, end: 326.1, ground: "#0D0807", mid: "#21120E", rim: "#B55F2F", accent: "#C82829", card: "#110907", ink: "#DAA669", text: "'Now,' Baba murmured, kneeling low beside the nest. 'Before a lion's eyes can sleep, his muscles get to put down everything they carried today.' Baba rested both warm, heavy palms slowly down on Little Lion's shoulders, holding steady for one, two, three. 'Let your shoulders drop, deep into the bed.'", cue: "Gentle 3-second palm press on shoulders ('one... two... three') if enjoyed.", prompt: `${GLOBAL_STYLE} 1900K low-key ruby chiaroscuro: Baba kneeling beside the nest resting warm heavy paws on Little Lion's shoulders.` },
+      { id: 16, cct: 1880, start: 326.1, end: 363.9, ground: "#0D0807", mid: "#1F110D", rim: "#AE5B2D", accent: "#A83328", card: "#100907", ink: "#D8A366", text: "Then Baba pressed gently down Little Lion's arms and paws, warm and heavy. One, two, three. 'Let your hands and fingers grow soft, and still.' Then Baba pressed firmly over the blanket across Little Lion's legs and feet, heavy as warm river stones. One, two, three. 'Even fast daytime legs get to stop running now.'", cue: "Gentle 'river-stone' hand presses down arms and over the blanket across legs.", prompt: `${GLOBAL_STYLE} 1880K deep ember stillness: Little Lion tucked under woven terracotta blanket as Baba gently presses over legs and feet.` },
+      { id: 17, cct: 1860, start: 363.9, end: 416.7, breathPace: true, ground: "#0C090A", mid: "#1C161B", rim: "#A85A2E", accent: "#C99A5B", card: "#100908", ink: "#D6A063", text: "'And now,' Baba whispered, 'let's breathe once with the sleepy night bees in the orchard blossoms. Breathe in slow through your nose, take one tiny extra sip of cool night air at the top, and hum it softly all the way out. Mmmmmmm... mmmm...' Little Lion felt that warm, low buzz hum softly inside his chest, loosening his ribs, softening his jaw, resting his eyelids. 'One more slow breath in, and hum out into the quiet. Mmmmmmm... hmmm...'", cue: "Double nasal inhale + soft closed-lip 'Mmmmmmm' bee hum together twice.", prompt: `${GLOBAL_STYLE} 1860K double-plane nocturne: Baba and cub humming with closed eyes; outside the window, a sleeping bee in an almond blossom.` },
+      { id: 18, cct: 1850, start: 416.7, end: 465.1, ground: "#0C0807", mid: "#1D100D", rim: "#A6542B", accent: "#C82829", card: "#0F0807", ink: "#D59E61", text: "'Stay cozy right here in your warm pocket,' Baba whispered, smoothing the light blanket once across Little Lion's back. 'Keep your eyes resting. I am going to take one sip of water, and peek right back in on you in less than a minute.' Before Little Lion even thought about lifting his head, he heard Baba's quiet step at the doorway, felt one warm, steady hand rest softly on his back for three calm seconds, and heard the faintest sleepy whisper: 'Good resting, Little Lion. Right next door. Sleep deep.'", cue: "Models brief check-in security: steady return and 'Good resting' whisper.", prompt: `${GLOBAL_STYLE} 1850K ruby doorway chiaroscuro: Baba leaning inside beside the ruby lantern resting one reassuring paw on Little Lion's back.` },
+      { id: 19, cct: 1840, start: 465.1, end: 497.6, ground: "#0B0809", mid: "#18131A", rim: "#9E4F29", accent: "#C82829", card: "#0F0807", ink: "#D39B5E", text: "Hours drifted by, like slow clouds over velvet hills. Deep in the middle of the quiet night, a tiny silver breeze slipped past the window curtain. Little Lion stirred between two dreams. One heavy eyelid blinked half open in the dark. Then his eyes saw the ruby lantern, glowing steady, calm, and red. Still resting time.", cue: "Act III Ember Veil begins: rehearses calm middle-of-the-night orientation.", prompt: `${GLOBAL_STYLE} 1840K low pillow-level midnight view: Little Lion blinking half-open at a gently lifting window curtain and steady dim ruby lantern.` },
+      { id: 20, plateSlot: 5, cct: 1830, start: 497.6, end: 545.2, ground: "#0B0706", mid: "#1B0F0C", rim: "#9B4D27", accent: "#B8292A", card: "#0E0806", ink: "#D2995C", veil: "rgba(48, 16, 10, 0.34)", text: "His nose breathed in the soft pillow beneath his cheek: warm cotton and cedarwood. Baba's cloak, right here, on duty. He rolled an inch backward, and his spine met the firm, cozy bolster ridge of his nest, hugging his back right in place, cool and comfortable under his light blanket. Little Lion did not need to stand up. He did not need to walk anywhere at all. He let out one long, soft sigh through his nose, tucked his paws beneath his chin, and slid back down into a dream twice as deep, and twice as sweet, as before.", cue: "Let out one slow, soft nasal sigh together as Little Lion slides into dreams.", prompt: `${GLOBAL_STYLE} 1830K nocturnal shelter beneath mossy cedar roots: Little Lion fast asleep tucked warmly into Baba Lion's mane.` },
+      { id: 21, cct: 1820, start: 545.2, end: 568.2, ground: "#0A080A", mid: "#16141A", rim: "#964E2A", accent: "#B85A32", card: "#0E0807", ink: "#D0975A", text: "Down where everything is quiet and unhurried. A warm copper kettle, resting still on cool stone. A smooth wooden boat, floating gently on dark, quiet water.", cue: "Honor the 2.5-second silent ma pauses between the copper kettle and wooden boat.", prompt: `${GLOBAL_STYLE} 1820K Miyazaki ma minimalist still-life diptych: burnished copper kettle on cool hearth slate above a cedar boat on still night water.` },
+      { id: 22, cct: 1810, start: 568.2, end: 587.5, breathPace: true, ground: "#0A0908", mid: "#151A14", rim: "#94532D", accent: "#2E4F34", card: "#0D0806", ink: "#CE9558", text: "One soft white feather, settling slowly onto green moss. A soft wool blanket, rising and falling, rising and falling.", cue: "Pace 'rising and falling' to your child's slow sleeping breaths.", prompt: `${GLOBAL_STYLE} 1810K ultra-dim macro still life: warm-cream downy feather settling onto dark forest moss above undulating merino blanket folds.` },
+      { id: 23, cct: 1800, start: 587.5, end: 604.4, ground: "#09080C", mid: "#12131E", rim: "#8C4A27", accent: "#38A3A5", card: "#0D0807", ink: "#CD9356", text: "One turquoise star, blinking slowly in the night sky. Then a second star. Then a third.", cue: "Rest in the silent 3-second ma pauses between each slow-blinking star.", prompt: `${GLOBAL_STYLE} 1800K midnight Persian-miniature sky above sleeping cypress tips with three tiny Persian-turquoise stars (#38A3A5).` },
+      { id: 24, plateSlot: 6, cct: 1800, start: 604.4, end: 622.5, ground: "#090605", mid: "#180D0A", rim: "#8E4624", accent: "#C82829", card: "#0D0706", ink: "#CC9255", veil: "rgba(52, 16, 10, 0.40)", text: "While the ruby light keeps quiet watch, and Baba rests nearby. All night long, until the green light of morning.", cue: "Final whisper fade into the dim Ruby Night-Watch Lantern.", prompt: `${GLOBAL_STYLE} 1800K closing bookend study: Uncle Oakhart resting gently with closed FOREST TALES beside the ruby lantern while Little Lion sleeps.` }
+    ];
+
+    const SPREADS_6 = [
+      { id: 1, plateSlot: 1, cct: 2100, start: 0, end: 100, ground: "#120C09", mid: "#2A1B12", rim: "#D89A48", accent: "#C82829", card: "#17100B", ink: "#F2CF97", veil: "rgba(32, 16, 8, 0.14)", text: "Evening settles over the cedarwood courtyard like a soft wool shawl. In his worn brown leather armchair sits Uncle Oakhart, his chunky forest-green cardigan buttoned snug over his chest and his thin matte bronze spectacles resting above his kind, unhurried smile. Beside a tree-stump table where a ruby-red glass lantern hums with a low amber flame, Little Lion curls onto a moss-green velvet cushion. Paper whispers against wool. \"Come rest your paws, Little Lion. The running part of the day is all finished now.\"", pauseCue: "(Listening Pause — hold for three slow breaths; let the room grow quiet.)", closingLine: "\"Tonight we walk with Baba Lion,\" Uncle Oakhart murmurs, \"who knew that even the bravest little paws grow heavy when the stars come out.\"", cue: "2100K Warm Amber Twilight • Tap gently to turn the page." },
+      { id: 2, plateSlot: 2, cct: 2050, start: 100, end: 200, ground: "#101713", mid: "#242A2F", rim: "#E09B45", accent: "#175940", card: "#15100D", ink: "#EFC88E", veil: "rgba(34, 18, 10, 0.18)", text: "Inside the quiet pages of the tale, the woodland stretches wide and velvet-still. High along a ridge of damp fern and fallen cedar, Baba Lion walks with slow, steady steps. Only the plush hush of paws pressing into cool green moss fills the dusk. Little Lion matches his small steps to Baba Lion's deep rhythm: one-two, hush-now, one-two, rest. \"Look how the trees fold their leaves for the night, my little one. Nobody hurries in the dark wood. Every root is still. Every stone is asleep.\"", pauseCue: "(Listening Pause — take one deep breath in through the nose, and let it out slowly like a sigh.)", closingLine: "\"You do not have to watch the path ahead,\" Baba Lion says softly, brushing Little Lion's forehead. \"My eyes know the way home, and my steps are wide enough for two.\"", cue: "2050K Low Horizon Ember • Match steps to slow, steady breathing." },
+      { id: 3, plateSlot: 3, cct: 2000, start: 200, end: 300, ground: "#110D0C", mid: "#291C18", rim: "#CA8138", accent: "#C82829", card: "#140D0A", ink: "#E7BC7F", veil: "rgba(38, 16, 10, 0.22)", text: "Back in the courtyard, a cool night breeze stirs the potted ferns. Little Lion lets out a round, pink-tongued yawn that curls his whiskers. Without rushing, Uncle Oakhart tucks Forest Tales beneath one green-sleeved arm and lifts the ruby-red glass lantern by its wire bail. Little Lion pads right beside Uncle Oakhart's furry leg as the cabin door stands open to welcome them inside. \"Let us carry our small red sun indoors, where the cedar walls keep the wind outside.\"", pauseCue: "(Listening Pause — four quiet seconds; listen for the softest sound in the room.)", closingLine: "\"One step over the threshold... two steps onto the warm floorboards... and the whole wide world can wait until morning.\"", cue: "2000K Warm Ruby-Amber Transition • Carry the red lantern indoors." },
+      { id: 4, plateSlot: 4, cct: 1950, start: 300, end: 400, ground: "#100908", mid: "#261410", rim: "#C16E35", accent: "#C82829", card: "#120B09", ink: "#E0B072", veil: "rgba(44, 16, 10, 0.28)", text: "Inside the cedarwood den, everything smells of dry pine needles, old storybooks, and sun-warmed wool. Uncle Oakhart settles back into his leather armchair with a soft, contented whuff, setting the ruby-red lantern on the low table beside him. At his feet waits a thick, chunky moss-green blanket knitted from soft merino yarn. Press, release. Press, release. Little Lion's chin sinks down onto his crossed front paws. \"Feel the soft earth beneath your belly, my Little Lion. Let your back paws grow heavy and warm.\"", pauseCue: "(Listening Pause — invite little shoulders to drop and hands to rest still against the blanket.)", closingLine: "\"Let your tail stop twitching. Let your tiny claws tuck away into their velvet pockets. Nothing asks anything more of you tonight.\"", cue: "1950K Cozy Ruby Hearthlight • Let shoulders drop heavy and still." },
+      { id: 5, plateSlot: 5, cct: 1900, start: 400, end: 500, breathPace: true, ground: "#0B0706", mid: "#1B0F0C", rim: "#A6542B", accent: "#B8292A", card: "#0F0807", ink: "#D59E61", veil: "rgba(48, 16, 10, 0.34)", text: "Within the painted storybook hollow, twisted cedar roots arch overhead like a strong brown roof lined with cushions of emerald moss. Beneath that quiet shelter, Baba Lion curls his sturdy golden body into a warm crescent, wrapping his thick, cloud-soft wool mane all around Little Lion. Beneath the wool beats a slow, steady drum: thump... rest... thump... rest. \"I am right here around you, my Little Lion—before you, behind you, and warm beside your heart.\"", pauseCue: "(Listening Pause — five slow seconds of stillness; breathe together in a calm, steady rhythm.)", closingLine: "\"If a dream blows past like a leaf in the dark, let it drift on by. My mane is your blanket, and my breath is your lullaby.\"", cue: "1900K Deep Ember Velvet • Breathe together in slow rhythm." },
+      { id: 6, plateSlot: 6, cct: 1850, start: 500, end: 622.5, ground: "#090605", mid: "#180D0A", rim: "#8E4624", accent: "#C82829", card: "#0D0706", ink: "#CC9255", veil: "rgba(54, 16, 10, 0.40)", text: "In the hush of the cedar cabin, the ruby-red glass lantern has turned down to its lowest, sleepiest ember—no brighter than a single glowing coal in darkened velvet. Beside the leather armchair, Little Lion is fast asleep, tucked snugly up to his golden shoulders beneath the chunky moss-green wool blanket. Above him, Uncle Oakhart gently closes Forest Tales, resting both broad paws atop the worn leather cover. \"Sleep deep, Little Lion. Baba Lion is keeping watch in your dreams... and I am keeping watch right here.\"", pauseCue: "(Final Listening Pause — hold in complete, cozy stillness as the story ends.)", closingLine: "Goodnight, Little Lion.", cue: "1850K Slumbering Ruby Glow • Open Night Watch when ready." }
+    ];
+
+    function buildCypress(x, y, s, lit, shd) {
+      return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0,-150 C16,-102 24,-45 19,0 L-19,0 C-24,-45 -16,-102 0,-150 Z" fill="${shd}"/><path d="M0,-150 C13,-102 19,-45 15,0 L0,0 Z" fill="${lit}" opacity="0.72"/><rect x="-3" y="0" width="6" height="18" fill="#18100C"/></g>`;
+    }
+
+    function buildLantern(x, y, s, glowHex) {
+      return `<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="0" r="64" fill="${glowHex}" opacity="0.22" class="ruby-lantern-breath"/><circle cx="0" cy="0" r="34" fill="${glowHex}" opacity="0.38" class="ruby-lantern-breath"/><rect x="-26" y="28" width="52" height="6" rx="2" fill="#2A1710"/><rect x="-18" y="34" width="5" height="18" fill="#1C0F0A"/><rect x="13" y="34" width="5" height="18" fill="#1C0F0A"/><circle cx="0" cy="-31" r="5" fill="none" stroke="#8C643B" stroke-width="2"/><polygon points="-14,-18 0,-27 14,-18" fill="#5C3F23" stroke="#9A6F41" stroke-width="1"/><polygon points="-15,-18 15,-18 18,22 -18,22" fill="#1F0B0A" stroke="#8C643B" stroke-width="1.6"/><ellipse cx="0" cy="5" rx="8.5" ry="11.5" fill="${glowHex}" class="ruby-lantern-breath"/><ellipse cx="0" cy="6" rx="4" ry="6" fill="#F29F7E" opacity="0.76" class="ruby-lantern-breath"/><rect x="-20" y="22" width="40" height="6" rx="2" fill="#52371E"/></g>`;
+    }
+
+    function buildOakhart(sleeping, sp) {
+      const eyes = sleeping
+        ? `<path d="M180,213 Q188,219 196,213" fill="none" stroke="#24160E" stroke-width="2.4" stroke-linecap="round"/><path d="M224,213 Q232,219 240,213" fill="none" stroke="#24160E" stroke-width="2.4" stroke-linecap="round"/>`
+        : `<circle cx="188" cy="212" r="5.2" fill="#2B1910"/><circle cx="186" cy="210" r="1.7" fill="#E6A14B"/><circle cx="232" cy="212" r="5.2" fill="#2B1910"/><circle cx="230" cy="210" r="1.7" fill="#E6A14B"/>`;
+      const book = sleeping
+        ? `<g transform="translate(210,412)"><rect x="-74" y="-16" width="148" height="34" rx="6" fill="#4E2E18" stroke="#8C6239" stroke-width="1.5"/><text x="0" y="9" text-anchor="middle" fill="#D4A14A" font-size="11" letter-spacing="2" font-family="Georgia,serif">FOREST TALES</text></g>`
+        : `<g transform="translate(210,395)"><path d="M-88,20 L-8,-6 L-8,46 L-88,64 Z" fill="#5C3A21" stroke="#8E6338" stroke-width="1.5"/><path d="M88,20 L8,-6 L8,46 L88,64 Z" fill="#4D2F1A" stroke="#8E6338" stroke-width="1.5"/><rect x="-8" y="-6" width="16" height="54" rx="3" fill="#3B2211"/><text x="47" y="25" text-anchor="middle" transform="skewY(11)" fill="#D4A14A" font-size="9.5" letter-spacing="1.4" font-family="Georgia,serif">FOREST</text><text x="47" y="38" text-anchor="middle" transform="skewY(11)" fill="#D4A14A" font-size="9.5" letter-spacing="1.4" font-family="Georgia,serif">TALES</text></g>`;
+      return `<path d="M35,510 L35,130 Q210,35 385,130 L385,510 Z" fill="${sp.mid}" opacity="0.55"/>${buildLantern(342,392,0.92,"#C82829")}<rect x="74" y="190" width="272" height="275" rx="48" fill="#4D2A17" stroke="#7D492A" stroke-width="2"/><rect x="86" y="202" width="248" height="245" rx="40" fill="#6E3F24"/><circle cx="78" cy="348" r="32" fill="#5E341D"/><circle cx="342" cy="348" r="32" fill="#5E341D"/><circle cx="152" cy="158" r="22" fill="#5A3E2C"/><circle cx="268" cy="165" r="22" fill="#5A3E2C"/><circle cx="268" cy="166" r="12" fill="#E5D8C3" opacity="0.9"/><path d="M92,455 C94,322 132,276 210,276 C288,276 326,322 328,455 Z" fill="#1E4329" stroke="#2E613D" stroke-width="1.6"/><path d="M156,278 L210,364 L264,278" fill="#2B5938" stroke="#142E1B" stroke-width="2"/><circle cx="210" cy="372" r="4.2" fill="#9C6B3B"/><circle cx="210" cy="392" r="4.2" fill="#9C6B3B"/><circle cx="210" cy="412" r="4.2" fill="#9C6B3B"/><circle cx="210" cy="432" r="4.2" fill="#9C6B3B"/><path d="M158,242 C158,298 184,344 210,352 C236,344 262,298 262,242 Z" fill="#DDD3C2"/><ellipse cx="210" cy="216" rx="64" ry="57" fill="#6E4F3A"/><ellipse cx="210" cy="236" rx="25" ry="21" fill="#BCA389"/><ellipse cx="210" cy="229" rx="11.5" ry="8.2" fill="#231F1E"/><path d="M210,237 L210,244 M196,245 Q210,253 224,245" fill="none" stroke="#3A261B" stroke-width="2.1" stroke-linecap="round"/>${eyes}<g fill="none" stroke="#8C6A46" stroke-width="2"><circle cx="188" cy="212" r="15.5"/><circle cx="232" cy="212" r="15.5"/><path d="M203.5,212 Q210,208 216.5,212"/></g>${book}<ellipse cx="144" cy="414" rx="22" ry="15" fill="#6E4F3A"/><ellipse cx="276" cy="414" rx="22" ry="15" fill="#6E4F3A"/>`;
+    }
+
+    function buildBaba(x, y, s, cloaked, rim, closed) {
+      const cloak = cloaked
+        ? `<path d="M-54,18 C-48,-18 -18,-28 18,-24 C46,-20 62,8 66,54 L-52,54 Z" fill="#B89B7A" stroke="#9E5A3C" stroke-width="2.5"/>`
+        : `<ellipse cx="6" cy="28" rx="54" ry="34" fill="#B87729"/>`;
+      const eyes = closed
+        ? `<path d="M-16,-16 Q-10,-11 -4,-16" fill="none" stroke="#361B0C" stroke-width="2.2" stroke-linecap="round"/><path d="M10,-16 Q16,-11 22,-16" fill="none" stroke="#361B0C" stroke-width="2.2" stroke-linecap="round"/>`
+        : `<circle cx="-10" cy="-17" r="4.2" fill="#B86B1E"/><circle cx="-10" cy="-17" r="2.1" fill="#23120B"/><circle cx="-11.2" cy="-18.3" r="1.1" fill="#F5C77E"/><circle cx="16" cy="-17" r="4.2" fill="#B86B1E"/><circle cx="16" cy="-17" r="2.1" fill="#23120B"/><circle cx="14.8" cy="-18.3" r="1.1" fill="#F5C77E"/>`;
+      return `<g transform="translate(${x},${y}) scale(${s})"><circle cx="3" cy="-12" r="52" fill="${rim}" opacity="0.22"/>${cloak}<circle cx="3" cy="-12" r="46" fill="#542110"/><circle cx="3" cy="-14" r="41" fill="#7A3319" stroke="${rim}" stroke-width="1.4" stroke-opacity="0.45"/><circle cx="-26" cy="-42" r="10" fill="#A86B24"/><circle cx="32" cy="-42" r="10" fill="#A86B24"/><ellipse cx="3" cy="-12" rx="28" ry="25" fill="#C68432"/><ellipse cx="3" cy="-3" rx="15" ry="11" fill="#E3BC8B"/><polygon points="-4,-7 10,-7 3,0" fill="#8C4633"/><path d="M3,0 L3,5 M-6,6 Q3,11 12,6" fill="none" stroke="#4A2411" stroke-width="1.8" stroke-linecap="round"/>${eyes}<ellipse cx="-22" cy="52" rx="16" ry="10" fill="#C68432"/><ellipse cx="26" cy="52" rx="16" ry="10" fill="#C68432"/></g>`;
+    }
+
+    function buildCub(x, y, s, rim, mode) {
+      let eyes = `<circle cx="-8" cy="-9" r="4.5" fill="#D98829"/><circle cx="-8" cy="-9" r="2.3" fill="#1F1009"/><circle cx="-9.4" cy="-10.4" r="1.2" fill="#FFF0C2"/><circle cx="10" cy="-9" r="4.5" fill="#D98829"/><circle cx="10" cy="-9" r="2.3" fill="#1F1009"/><circle cx="8.6" cy="-10.4" r="1.2" fill="#FFF0C2"/>`;
+      if (mode === "closed") eyes = `<path d="M-13,-8 Q-8,-4 -3,-8" fill="none" stroke="#3D2010" stroke-width="2" stroke-linecap="round"/><path d="M5,-8 Q10,-4 15,-8" fill="none" stroke="#3D2010" stroke-width="2" stroke-linecap="round"/>`;
+      else if (mode === "half") eyes = `<ellipse cx="-8" cy="-8" rx="4" ry="2.1" fill="#D98829"/><circle cx="-8" cy="-8" r="1.5" fill="#1F1009"/><path d="M5,-8 Q10,-4 15,-8" fill="none" stroke="#3D2010" stroke-width="2" stroke-linecap="round"/>`;
+      return `<g transform="translate(${x},${y}) scale(${s})"><circle cx="1" cy="-6" r="34" fill="${rim}" opacity="0.25"/><ellipse cx="0" cy="24" rx="26" ry="20" fill="#E39B4B"/><ellipse cx="1" cy="26" rx="15" ry="14" fill="#F2CFA0" opacity="0.85"/><circle cx="-22" cy="-25" r="12" fill="#D68738" stroke="${rim}" stroke-width="1.2"/><circle cx="-22" cy="-25" r="6.8" fill="#F3D6AE"/><circle cx="24" cy="-25" r="12" fill="#D68738" stroke="${rim}" stroke-width="1.2"/><circle cx="24" cy="-25" r="6.8" fill="#F3D6AE"/><circle cx="1" cy="-9" r="25" fill="#C96D2E"/><ellipse cx="1" cy="-7" rx="21" ry="19" fill="#E39B4B"/><ellipse cx="1" cy="0" rx="12" ry="8.5" fill="#F2CFA0"/><polygon points="-3,-3 5,-3 1,2" fill="#B5634A"/><path d="M-5,5 Q1,9 7,5" fill="none" stroke="#593019" stroke-width="1.6" stroke-linecap="round"/>${eyes}<ellipse cx="-12" cy="40" rx="9" ry="6" fill="#F2CFA0"/><ellipse cx="14" cy="40" rx="9" ry="6" fill="#F2CFA0"/></g>`;
+    }
+
+    function renderSpreadSVG(sp) {
+      let body = "";
+      const k = state.edition === "6" ? [1, 2, 8, 9, 20, 24][sp.id - 1] : sp.id;
+      switch (k) {
+        case 1: body = buildOakhart(false, sp); break;
+        case 2: body = `<ellipse cx="210" cy="250" rx="190" ry="130" fill="#E09B45" opacity="0.18"/>${buildCypress(62,340,1.15,"#175940","#0C291E")}${buildCypress(112,355,0.9,"#175940","#0A2319")}${buildCypress(326,332,1.25,"#175940","#0C291E")}${buildCypress(372,352,0.95,"#175940","#0A2319")}<path d="M0,350 Q210,322 420,355 L420,540 L0,540 Z" fill="#2A1D17"/>${buildBaba(168,314,1.02,true,sp.rim,false)}${buildCub(258,336,0.95,sp.rim,"open")}`; break;
+        case 3: body = `<path d="M30,440 L30,145 Q120,75 210,145 Q300,75 390,145 L390,440 Z" fill="#2A1810" opacity="0.7"/>${buildBaba(130,225,0.88,true,sp.rim,false)}${buildCub(235,242,1.05,sp.rim,"open")}<ellipse cx="222" cy="198" rx="18" ry="10" transform="rotate(-18 222 198)" fill="#C68432"/><ellipse cx="210" cy="374" rx="138" ry="38" fill="#7D5622" stroke="#D19A4B" stroke-width="2.5"/><ellipse cx="210" cy="374" rx="122" ry="30" fill="#9A6B2B"/><rect x="128" y="344" width="16" height="24" rx="3" fill="#C93B2B" stroke="#F0C77E" stroke-width="1.2"/><rect x="154" y="348" width="16" height="24" rx="3" fill="#C93B2B" stroke="#F0C77E" stroke-width="1.2"/><path d="M188,368 Q202,352 216,368 Z" fill="#E8CFA6" stroke="#B83B2B" stroke-width="1.5"/><ellipse cx="242" cy="374" rx="24" ry="10" fill="#C98A4B"/><ellipse cx="286" cy="358" rx="16" ry="18" fill="#D98B2B"/>`; break;
+        case 4: body = `<circle cx="92" cy="220" r="46" fill="#2E1A10" opacity="0.75"/><circle cx="328" cy="225" r="50" fill="#2E1A10" opacity="0.75"/><path d="M0,338 L420,338 L420,520 L0,520 Z" fill="#29150C"/><polygon points="45,355 195,355 175,412 20,412" fill="#D96B27" opacity="0.42"/><polygon points="215,355 375,355 395,412 235,412" fill="#D96B27" opacity="0.34"/>${buildCub(210,285,1.65,sp.rim,"open")}`; break;
+        case 5: body = `<circle cx="210" cy="235" r="78" fill="#E06D28" opacity="0.28"/><circle cx="210" cy="242" r="52" fill="#E06D28"/><path d="M0,295 L108,205 L218,275 L328,192 L420,275 L420,460 L0,460 Z" fill="#3D213B"/><path d="M0,330 L148,248 L272,315 L420,238 L420,500 L0,500 Z" fill="#251329"/><rect x="0" y="368" width="420" height="44" fill="#382229"/>${buildCub(226,326,1.18,"#DF8B38","open")}`; break;
+        case 6: body = `<path d="M0,310 Q210,275 420,315 L420,520 L0,520 Z" fill="#1C1424"/>${buildBaba(162,272,1.32,true,sp.rim,false)}${buildCub(268,308,1.12,sp.rim,"open")}<ellipse cx="246" cy="312" rx="24" ry="13" fill="#DF9B46" stroke="#8C561B" stroke-width="1.2"/>`; break;
+        case 7: body = `<path d="M0,122 Q165,148 330,112" fill="none" stroke="#36261E" stroke-width="7" stroke-linecap="round"/><ellipse cx="115" cy="118" rx="15" ry="11" fill="#7D624C"/><ellipse cx="158" cy="123" rx="15" ry="11" fill="#7D624C"/><ellipse cx="204" cy="119" rx="15" ry="11" fill="#7D624C"/><path d="M35,250 C145,238 255,285 395,268 C340,315 190,322 50,305 Z" fill="#7A8B99" opacity="0.58"/><ellipse cx="140" cy="296" rx="22" ry="9" fill="#232D36"/><ellipse cx="222" cy="288" rx="26" ry="10" fill="#1D262E"/><g transform="rotate(-9 306 346)">${buildCub(306,346,1.22,sp.rim,"open")}</g>`; break;
+        case 8: body = `${buildCypress(58,290,0.92,"#1C382B","#0E1C16")}<path d="M235,340 L235,190 Q310,128 385,190 L385,340 Z" fill="#291C18" stroke="#4D3326" stroke-width="3"/><path d="M262,340 L262,212 Q310,166 358,212 L358,340 Z" fill="#120908"/>${buildLantern(326,296,0.56,"#C82829")}${buildBaba(132,312,1.18,true,sp.rim,false)}${buildCub(226,334,1.05,sp.rim,"open")}`; break;
+        case 9: body = `<path d="M24,470 L24,125 Q210,45 396,125 L396,470 Z" fill="#1B0D0B"/>${buildLantern(298,312,1.25,"#C82829")}${buildBaba(134,298,1.22,true,"#C82829",false)}<ellipse cx="242" cy="294" rx="22" ry="11" fill="#C68432"/>${buildCub(214,342,1.02,"#C82829","open")}`; break;
+        case 10: body = `<path d="M58,215 L58,135 Q92,102 126,135 L126,215 Z" fill="#141824" stroke="#3B231C" stroke-width="4"/><path d="M96,138 A18,18 0 1,0 96,174 A13,13 0 1,1 96,138 Z" fill="#E3B476" opacity="0.85"/><rect x="34" y="328" width="142" height="32" rx="12" fill="#3B2119"/><ellipse cx="222" cy="378" rx="68" ry="26" fill="#4A291D" stroke="#7A442E" stroke-width="2"/>${buildLantern(342,326,1.0,"#C82829")}${buildBaba(118,286,0.98,true,"#C82829",false)}${buildCub(215,348,0.92,"#C82829","open")}`; break;
+        case 11: body = `<rect x="28" y="88" width="364" height="326" rx="90" fill="#24352B" stroke="#D99646" stroke-width="1.5" stroke-opacity="0.35"/>${buildLantern(322,255,0.85,"#2E8B57")}<rect x="58" y="318" width="175" height="34" rx="14" fill="#593B24"/>${buildBaba(124,272,1.08,false,"#D99646",false)}<g transform="rotate(-14 232 252)">${buildCub(232,252,1.0,"#D99646","open")}<rect x="195" y="258" width="34" height="22" rx="7" fill="#F2DEC0"/></g>`; break;
+        case 12: body = `<rect x="44" y="82" width="332" height="145" rx="48" fill="#261611" stroke="#8C4E2B" stroke-opacity="0.4"/><rect x="78" y="168" width="256" height="28" rx="10" fill="#4D2B1D"/>${buildCub(205,148,0.86,sp.rim,"closed")}${buildBaba(102,142,0.72,false,sp.rim,false)}<path d="M326,174 Q352,158 346,142" fill="none" stroke="#C68432" stroke-width="5" stroke-linecap="round"/><circle cx="346" cy="140" r="6" fill="#7A3319"/>${buildBaba(145,326,1.08,true,sp.rim,true)}${buildCub(262,352,0.96,sp.rim,"open")}`; break;
+        case 13: body = `<ellipse cx="212" cy="318" rx="136" ry="74" fill="#2B1610"/><path d="M95,310 C95,245 318,245 322,318 C322,354 282,360 282,322 C280,278 138,278 135,318 Z" fill="#B54A2A" stroke="#DF9559" stroke-width="2"/>${buildBaba(208,178,0.98,true,sp.rim,false)}<g transform="rotate(14 208 326)">${buildCub(208,326,1.18,sp.rim,"open")}</g>`; break;
+        case 14: body = `<ellipse cx="215" cy="336" rx="138" ry="68" fill="#2A150F"/><rect x="122" y="294" width="176" height="62" rx="22" fill="#C8B092" stroke="#9E5A3C" stroke-width="3"/>${buildBaba(146,206,1.12,false,sp.rim,false)}${buildCub(235,316,1.12,sp.rim,"half")}`; break;
+        case 15: body = `${buildLantern(350,250,0.72,"#C82829")}<ellipse cx="212" cy="352" rx="138" ry="60" fill="#26130E"/><rect x="124" y="318" width="166" height="48" rx="18" fill="#B89B7A"/>${buildBaba(165,224,1.18,false,"#C82829",true)}${buildCub(226,332,1.12,"#B55F2F","half")}<ellipse cx="206" cy="326" rx="22" ry="12" fill="#C68432"/><ellipse cx="246" cy="326" rx="22" ry="12" fill="#C68432"/>`; break;
+        case 16: body = `<ellipse cx="210" cy="350" rx="142" ry="62" fill="#24120D"/>${buildBaba(156,222,1.14,false,sp.rim,true)}${buildCub(182,332,1.05,sp.rim,"closed")}<path d="M168,318 C215,298 286,308 312,358 L166,366 Z" fill="#A83328" stroke="#C9A982" stroke-width="2"/><ellipse cx="248" cy="324" rx="22" ry="11" fill="#C68432"/><ellipse cx="284" cy="332" rx="22" ry="11" fill="#C68432"/>`; break;
+        case 17: body = `<circle cx="312" cy="158" r="58" fill="#231D24" stroke="#4A342B" stroke-width="3"/><circle cx="312" cy="160" r="32" fill="#C99A5B" opacity="0.82"/><circle cx="312" cy="160" r="18" fill="#E6C38E" opacity="0.88"/><ellipse cx="312" cy="160" rx="11" ry="7.5" fill="#D99B26"/><line x1="309" y1="153" x2="309" y2="167" stroke="#2B1B12" stroke-width="2.5"/><line x1="315" y1="153" x2="315" y2="167" stroke="#2B1B12" stroke-width="2.5"/>${buildBaba(138,304,1.15,false,sp.rim,true)}${buildCub(244,336,1.08,sp.rim,"closed")}<path d="M225,332 C265,318 308,328 322,366 L218,368 Z" fill="#A83328" opacity="0.9"/>`; break;
+        case 18: body = `<path d="M72,380 L72,135 Q165,75 258,135 L258,380 Z" fill="#150B09" stroke="#361D16" stroke-width="4"/>${buildLantern(98,318,0.85,"#C82829")}${buildBaba(165,255,1.08,false,"#C82829",true)}<ellipse cx="268" cy="364" rx="96" ry="38" fill="#26130E"/>${buildCub(248,346,0.98,"#A6542B","closed")}<path d="M236,342 C276,328 324,338 338,372 L232,374 Z" fill="#A83328"/><ellipse cx="272" cy="336" rx="22" ry="11" fill="#C68432"/>`; break;
+        case 19: body = `<rect x="44" y="108" width="118" height="148" rx="58" fill="#141724" stroke="#2E2226" stroke-width="4"/><path d="M46,225 Q102,195 160,222 L160,256 L46,256 Z" fill="#17241E"/><path d="M148,118 C176,158 192,195 168,248 L152,248 Z" fill="#8E99A8" opacity="0.24"/>${buildLantern(326,298,1.05,"#C82829")}<rect x="28" y="346" width="196" height="54" rx="22" fill="#8F785D" opacity="0.65"/>${buildCub(122,344,1.18,"#9E4F29","half")}`; break;
+        case 20: body = `<path d="M62,332 C62,238 358,238 362,338 C362,385 308,388 308,342 C304,282 118,282 114,340 Z" fill="#8F2822" opacity="0.78"/><rect x="88" y="318" width="244" height="72" rx="28" fill="#9E8568" opacity="0.72"/>${buildCub(210,306,1.55,"#B8292A","closed")}<ellipse cx="195" cy="332" rx="14" ry="9" fill="#F2CFA0"/><ellipse cx="225" cy="332" rx="14" ry="9" fill="#F2CFA0"/>`; break;
+        case 21: body = `<ellipse cx="210" cy="186" rx="124" ry="20" fill="#1D1A22"/><ellipse cx="210" cy="164" rx="46" ry="34" fill="#B85A32"/><path d="M178,134 Q210,102 242,134" fill="none" stroke="#7A3E22" stroke-width="5"/><path d="M252,158 Q276,142 280,128" fill="none" stroke="#B85A32" stroke-width="6" stroke-linecap="round"/><ellipse cx="210" cy="348" rx="168" ry="38" fill="#0D1018"/><path d="M118,334 Q210,374 302,334 L278,318 L142,318 Z" fill="#6E3F24" stroke="#965A38" stroke-width="1.5"/>`; break;
+        case 22: body = `<ellipse cx="210" cy="204" rx="136" ry="40" fill="#2E4F34"/><path d="M138,188 C176,158 242,160 282,184 C244,198 178,198 138,188 Z" fill="#C8B294" class="ruby-lantern-breath"/><path d="M128,190 Q206,178 284,184" fill="none" stroke="#EFE0C6" stroke-width="1.8"/><path d="M0,336 Q105,302 210,332 Q315,362 420,326 L420,490 L0,490 Z" fill="#1F2920" class="ruby-lantern-breath"/><path d="M0,368 Q115,338 225,366 Q330,392 420,362 L420,510 L0,510 Z" fill="#141C15"/>`; break;
+        case 23: body = `<g transform="translate(116,138)" class="turquoise-star-pulse"><circle r="16" fill="#38A3A5" opacity="0.22"/><path d="M0,-9 L2.2,-2.2 L9,0 L2.2,2.2 L0,9 L-2.2,2.2 L-9,0 L-2.2,-2.2 Z" fill="#38A3A5"/></g><g transform="translate(212,188)" class="turquoise-star-pulse" style="animation-delay:2.2s;"><circle r="15" fill="#38A3A5" opacity="0.2"/><path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#38A3A5"/></g><g transform="translate(306,236)" class="turquoise-star-pulse" style="animation-delay:4.4s;"><circle r="14" fill="#38A3A5" opacity="0.18"/><path d="M0,-7.5 L1.8,-1.8 L7.5,0 L1.8,1.8 L0,7.5 L-1.8,1.8 L-7.5,0 L-1.8,-1.8 Z" fill="#38A3A5"/></g>${buildCypress(74,430,1.05,"#111A1D","#09080C")}${buildCypress(156,448,0.85,"#111A1D","#09080C")}${buildCypress(292,435,1.12,"#111A1D","#09080C")}${buildCypress(358,452,0.9,"#111A1D","#09080C")}`; break;
+        case 24: body = buildOakhart(true, sp); break;
+      }
+      return `<svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;"><defs><linearGradient id="bg-${k}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${sp.ground}"/><stop offset="48%" stop-color="${sp.mid}"/><stop offset="100%" stop-color="${sp.ground}"/></linearGradient><radialGradient id="gl-${k}" cx="52%" cy="46%" r="54%"><stop offset="0%" stop-color="${sp.accent}" stop-opacity="0.22"/><stop offset="100%" stop-color="${sp.ground}" stop-opacity="0"/></radialGradient></defs><rect width="420" height="560" fill="url(#bg-${k})"/><rect width="420" height="560" fill="url(#gl-${k})"/>${body}</svg>`;
+    }
+
+    const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+    class CottonFoleyEngine {
+      constructor() { this.ctx = null; this.buffer = null; this.enabled = true; this.activeGain = null; }
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            this.ctx = new AC();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume();
+          if (!this.buffer && this.ctx) this.buffer = this.buildBuffer();
+        } catch (_) {}
+      }
+      buildBuffer() {
+        const sr = this.ctx.sampleRate || 48000;
+        const len = Math.floor(sr * 2.0);
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const d = buf.getChannelData(0);
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0, brown=0, sumSq=0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886*b0 + w*0.0555179;
+          b1 = 0.99332*b1 + w*0.0750759;
+          b2 = 0.96900*b2 + w*0.1538520;
+          b3 = 0.86650*b3 + w*0.3104856;
+          b4 = 0.55000*b4 + w*0.5329522;
+          b5 = -0.7616*b5 - w*0.0168980;
+          const pink = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.11;
+          b6 = w * 0.115926;
+          brown = ((brown + 0.02 * w) / 1.02) * 3.5;
+          const s = 0.68 * pink + 0.32 * (brown * 0.25);
+          d[i] = s; sumSq += s * s;
+        }
+        const rms = Math.sqrt(sumSq / len) || 1;
+        for (let i = 0; i < len; i++) d[i] /= rms;
+        return buf;
+      }
+      playShhh(softAct3) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx || !this.buffer) return;
+        try {
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.buffer;
+          const hp1 = this.ctx.createBiquadFilter(); hp1.type="highpass"; hp1.frequency.value=400; hp1.Q.value=0.7071;
+          const hp2 = this.ctx.createBiquadFilter(); hp2.type="highpass"; hp2.frequency.value=400; hp2.Q.value=0.7071;
+          const lp1 = this.ctx.createBiquadFilter(); lp1.type="lowpass";  lp1.frequency.value=2800; lp1.Q.value=0.7071;
+          const lp2 = this.ctx.createBiquadFilter(); lp2.type="lowpass";  lp2.frequency.value=2800; lp2.Q.value=0.7071;
+          const fmt = this.ctx.createBiquadFilter(); fmt.type="peaking";  fmt.frequency.value=1150 + (Math.random()*120 - 60); fmt.Q.value=1.1; fmt.gain.value=2.2;
+          const gain = this.ctx.createGain();
+          const peak = 0.1937 * (softAct3 ? 0.68 : 1.0);
+          const sh = peak * 0.76;
+          const n = 128, curve = new Float32Array(n), dur = 0.58;
+          for (let i = 0; i < n; i++) {
+            const t = (i / (n - 1)) * dur;
+            if (t <= 0.095) curve[i] = sh * 0.5 * (1 - Math.cos(Math.PI * (t / 0.095)));
+            else if (t <= 0.310) curve[i] = sh + (peak - sh) * 0.5 * (1 - Math.cos(2 * Math.PI * ((t - 0.095) / 0.215)));
+            else curve[i] = sh * 0.5 * (1 + Math.cos(Math.PI * ((t - 0.310) / 0.270)));
+          }
+          curve[0] = 0; curve[n - 1] = 0;
+          if (this.activeGain) {
+            try {
+              this.activeGain.gain.cancelScheduledValues(now);
+              this.activeGain.gain.setTargetAtTime(0, now, 0.012);
+            } catch (_) {}
+          }
+          const t0 = now + 0.006;
+          gain.gain.setValueCurveAtTime(curve, t0, dur);
+          this.activeGain = gain;
+          src.connect(hp1); hp1.connect(hp2); hp2.connect(lp1); lp1.connect(lp2); lp2.connect(fmt); fmt.connect(gain); gain.connect(this.ctx.destination);
+          src.start(t0, Math.random() * 1.1, dur + 0.03);
+        } catch (_) {}
+      }
+    }
+
+    const foley = new CottonFoleyEngine();
+    const state = {
+      edition: "24",
+      currentIndex: 0,
+      isAnimating: false,
+      showCoReg: true,
+      autoDrift: true,
+      tapLock: false,
+      isPlaying: false,
+      hasExternalAudio: false,
+      audioPrimed: false,
+      virtualTimeSec: 0,
+      lastTickTs: null,
+      rafId: null,
+      // Pre-wired directly to the bundled container assets
+      paintedPlates: {
+        1: "./assets/plate-01.jpg",
+        2: "./assets/plate-02.jpg",
+        3: "./assets/plate-03.jpg",
+        4: "./assets/plate-04.jpg",
+        5: "./assets/plate-05.jpg",
+        6: "./assets/plate-06.jpg"
+      },
+      spreadOverrides: {
+        3: "./assets/spread-03.jpg",
+        4: "./assets/spread-04.jpg",
+        5: "./assets/spread-05.jpg",
+        6: "./assets/spread-06.jpg",
+        7: "./assets/spread-07.jpg",
+        10: "./assets/spread-10.jpg",
+        11: "./assets/spread-11.jpg",
+        12: "./assets/spread-12.jpg",
+        13: "./assets/spread-13.jpg",
+        14: "./assets/spread-14.jpg",
+        15: "./assets/spread-15.jpg",
+        16: "./assets/spread-16.jpg",
+        17: "./assets/spread-17.jpg",
+        18: "./assets/spread-18.jpg",
+        19: "./assets/spread-19.jpg",
+        21: "./assets/spread-21.jpg",
+        22: "./assets/spread-22.jpg",
+        23: "./assets/spread-23.jpg"
+      },
+      wakeTimeStr: "07:00",
+      nwPreview: null,
+      wakeLock: null,
+      curlTimer: null,
+      finishCurlFn: null,
+      seekDebounceTimer: null,
+      seekGuardUntil: 0,
+      decodedCache: {}
+    };
+
+    let activePlane = document.getElementById("active-plane");
+    let incomingPlane = document.getElementById("incoming-plane");
+    const spineShadow = document.getElementById("spine-shadow-overlay");
+    const emberVeil = document.getElementById("act3-ember-veil");
+    const progressFill = document.getElementById("story-progress-fill");
+    const audioEl = document.getElementById("narration-audio");
+    const telemetryBadge = document.getElementById("telemetry-badge");
+    const clockBadge = document.getElementById("clock-badge");
+    const hudPageNum = document.getElementById("hud-page-num");
+    const coverTapPrompt = document.getElementById("cover-tap-prompt");
+    const toastEl = document.getElementById("gentle-toast");
+
+    const getDeck = () => (state.edition === "6" ? SPREADS_6 : SPREADS_24);
+    const pad2 = (n) => String(n).padStart(2, "0");
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.min(MASTER_DURATION_SEC, Math.floor(sec)));
+      return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, ms = 3600) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("visible"), ms);
+    }
+
+    async function requestBedsideWakeLock() {
+      if ("wakeLock" in navigator) {
+        try { state.wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {}
+      }
+    }
+    function releaseBedsideWakeLock() {
+      if (state.wakeLock) {
+        try { state.wakeLock.release(); } catch (_) {}
+        state.wakeLock = null;
+      }
+    }
+
+    function initBundledAudio() {
+      audioEl.src = "./Story.mp3";
+      audioEl.addEventListener("loadedmetadata", () => {
+        if (audioEl.duration > 5) {
+          state.hasExternalAudio = true;
+          document.getElementById("audio-status-pill").textContent = "Story.mp3 Ready (10:22)";
+        }
+      }, { once: true });
+      audioEl.addEventListener("error", () => {
+        if (!state.hasExternalAudio) {
+          document.getElementById("audio-status-pill").textContent = "622.5s Virtual Clock";
+        }
+      });
+    }
+
+    function probeSpreadOverride(spreadId) {
+      if (state.spreadOverrides[spreadId]) return;
+      const url = `./assets/spread-${pad2(spreadId)}.jpg`;
+      const im = new Image();
+      im.onload = () => {
+        state.spreadOverrides[spreadId] = url;
+        const cur = getDeck()[state.currentIndex];
+        if (state.edition === "24" && cur.id === spreadId && !state.isAnimating) refreshActivePlane();
+      };
+      im.onerror = () => {};
+      im.src = url;
+    }
+
+    function resolveArtworkForSpread(sp) {
+      if (state.edition === "24" && state.spreadOverrides[sp.id]) {
+        return { url: state.spreadOverrides[sp.id], isPortrait: true, label: `Painted Spread ${pad2(sp.id)}` };
+      }
+      if (sp.plateSlot && state.paintedPlates[sp.plateSlot]) {
+        return { url: state.paintedPlates[sp.plateSlot], isPortrait: false, label: `Painted Plate ${sp.plateSlot}` };
+      }
+      return { url: null, isPortrait: false, label: "Candlelit SVG Plate" };
+    }
+
+    function preloadSpreadBitmap(sp) {
+      if (!sp) return Promise.resolve();
+      const art = resolveArtworkForSpread(sp);
+      if (!art.url) return Promise.resolve();
+      if (state.decodedCache[art.url]) return state.decodedCache[art.url].promise;
+      const img = new Image();
+      img.decoding = "sync";
+      img.src = art.url;
+      const p = (img.decode ? img.decode() : new Promise((res) => {
+        img.onload = res;
+        img.onerror = res;
+      })).catch(() => {});
+      state.decodedCache[art.url] = { img, promise: p };
+      return p;
+    }
+
+    function warmSurroundingBitmaps(centerIdx) {
+      const deck = getDeck();
+      const order = [0, 1, -1, 2, -2, 3, -3];
+      order.forEach((off) => {
+        const idx = centerIdx + off;
+        if (idx >= 0 && idx < deck.length) preloadSpreadBitmap(deck[idx]);
+      });
+    }
+
+    function warmEntireDeckIdle() {
+      const allUrls = new Set();
+      SPREADS_24.forEach((sp) => {
+        if (state.spreadOverrides[sp.id]) allUrls.add(state.spreadOverrides[sp.id]);
+        if (sp.plateSlot && state.paintedPlates[sp.plateSlot]) allUrls.add(state.paintedPlates[sp.plateSlot]);
+      });
+      const queue = Array.from(allUrls);
+      let cursor = 0;
+      function nextBatch() {
+        let count = 0;
+        while (cursor < queue.length && count < 2) {
+          const url = queue[cursor++];
+          if (!state.decodedCache[url]) {
+            const img = new Image();
+            img.src = url;
+            const p = (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
+            state.decodedCache[url] = { img, promise: p };
+          }
+          count++;
+        }
+        if (cursor < queue.length) setTimeout(nextBatch, 90);
+      }
+      setTimeout(nextBatch, 180);
+    }
+
+    function buildSpreadHTML(sp) {
+      const art = resolveArtworkForSpread(sp);
+      let illustrationInner = "";
+      if (art.url) {
+        // Zero-SVG Artifact Lock: when a painted plate exists, never mount vector placeholder SVGs underneath
+        if (art.isPortrait) {
+          illustrationInner = `
+            <div class="painted-mat-layer" style="background:${sp.ground};">
+              <img src="${art.url}" alt="" aria-hidden="true" class="painted-ambient-bleed" decoding="sync" loading="eager" onerror="this.style.display='none'" />
+              <img src="${art.url}" alt="Painted Storybook Spread ${pad2(sp.id)}" class="painted-hero-img portrait-cover" decoding="sync" loading="eager" onerror="this.closest('.painted-mat-layer').style.display='none'" />
+              <div class="circadian-plate-veil" style="background:${sp.veil || 'rgba(26,12,8,0.14)'};"></div>
+              <div class="plate-bottom-feather" style="background:linear-gradient(to top, ${sp.ground} 0%, transparent 100%);"></div>
+            </div>`;
+        } else {
+          illustrationInner = `
+            <div class="painted-mat-layer" style="background:${sp.ground};">
+              <img src="${art.url}" alt="" aria-hidden="true" class="painted-ambient-bleed" decoding="sync" loading="eager" onerror="this.style.display='none'" />
+              <div class="painted-hero-frame">
+                <img src="${art.url}" alt="Painted Storybook Spread ${pad2(sp.id)}" class="painted-hero-img" decoding="sync" loading="eager" onerror="this.closest('.painted-mat-layer').style.display='none'" />
+              </div>
+              <div class="circadian-plate-veil" style="background:${sp.veil || 'rgba(30,14,8,0.18)'};"></div>
+              <div class="plate-bottom-feather" style="background:linear-gradient(to top, ${sp.ground} 0%, transparent 100%);"></div>
+            </div>`;
+        }
+      } else {
+        illustrationInner = `<div class="svg-plate-wrap">${renderSpreadSVG(sp)}</div>`;
+      }
+
+      const len = (sp.text || "").length + (sp.closingLine ? sp.closingLine.length : 0);
+      let sizeCls = "prose-lg";
+      if (len > 400) sizeCls = "prose-sm";
+      else if (len > 250) sizeCls = "prose-md";
+      else if (len < 120 && !sp.isCover) sizeCls = "prose-xl";
+
+      let cardInner = "";
+      if (sp.isCover) {
+        cardInner = `
+          <div class="cover-card-inner">
+            <div class="cover-kicker">Uncle Oakhart's Bedtime Edition</div>
+            <h1 class="cover-title">FOREST TALES</h1>
+            <p class="cover-sub">Baba Lion &amp; His Little Lion</p>
+            <p class="cover-hint">${sp.subtitle}</p>
+          </div>`;
+      } else {
+        const pauseHTML = sp.pauseCue ? `<span class="pause-cue">${sp.pauseCue}</span>` : "";
+        const closeHTML = sp.closingLine ? `<p class="story-prose ${sizeCls}" style="margin-top:4px;">${sp.closingLine}</p>` : "";
+        cardInner = `<div class="vellum-scroll"><p class="story-prose ${sizeCls}">${sp.text}</p>${pauseHTML}${closeHTML}</div>`;
+      }
+
+      const coReg = state.showCoReg
+        ? `<div class="coreg-whisper" title="${sp.cue}"><span class="coreg-dot" style="background:${sp.accent};"></span><span>${sp.cue}</span></div>`
+        : "";
+
+      return `
+        <div class="spread-root" style="background:${sp.ground};">
+          <div class="illustration-band" style="background:${sp.ground};">
+            ${illustrationInner}
+          </div>
+          <article class="vellum-band ${sp.breathPace ? 'breath-paced' : ''}" style="background:${sp.card}EE; color:${sp.ink};">
+            ${cardInner}
+            ${coReg}
+          </article>
+        </div>`;
+    }
+
+    function refreshActivePlane() {
+      if (state.isAnimating && state.finishCurlFn) {
+        clearTimeout(state.curlTimer);
+        state.finishCurlFn();
+      }
+      const sp = getDeck()[state.currentIndex];
+      preloadSpreadBitmap(sp);
+      activePlane.innerHTML = buildSpreadHTML(sp);
+      warmSurroundingBitmaps(state.currentIndex);
+      syncUI();
+    }
+
+    function syncUI() {
+      const deck = getDeck();
+      const sp = deck[state.currentIndex];
+      const total = deck.length;
+      telemetryBadge.textContent = `${pad2(sp.id)} / ${pad2(total)} • ${sp.cct}K`;
+      hudPageNum.textContent = `${pad2(sp.id)}/${pad2(total)}`;
+      coverTapPrompt.style.display = (state.edition === "24" && sp.id === 1) ? "flex" : "none";
+
+      const isAct3 = state.edition === "24" ? sp.id >= 19 : sp.id >= 5;
+      if (state.autoDrift && isAct3) {
+        const frac = state.edition === "24" ? (sp.id - 18) / 6 : (sp.id - 4) / 2;
+        emberVeil.style.opacity = (0.35 * frac).toFixed(3);
+        if (state.hasExternalAudio) audioEl.volume = Math.max(0.55, 1.0 - 0.32 * frac);
+      } else {
+        emberVeil.style.opacity = "0";
+        if (state.hasExternalAudio) audioEl.volume = 1.0;
+      }
+
+      const art = resolveArtworkForSpread(sp);
+      document.getElementById("art-layer-status").textContent = art.label;
+
+      document.querySelectorAll("#spread-jump-grid button").forEach((b, i) => {
+        b.classList.toggle("current", i === state.currentIndex);
+      });
+    }
+
+    audioEl.addEventListener("seeked", () => {
+      state.seekGuardUntil = Math.min(state.seekGuardUntil, performance.now() + 80);
+    });
+
+    function goToSpread(targetIdx, opts = { seekAudio: true, playFoley: true }) {
+      const deck = getDeck();
+      // If user taps rapidly mid-curl, settle current curl cleanly without dropping the tap or rebuilding DOM
+      if (state.isAnimating && state.finishCurlFn) {
+        if (!opts.seekAudio) return; // Automated audio tick waits cleanly
+        clearTimeout(state.curlTimer);
+        state.finishCurlFn();
+      }
+      if (targetIdx < 0 || targetIdx >= deck.length || targetIdx === state.currentIndex) return;
+
+      const forward = targetIdx > state.currentIndex;
+      const tgtSp = deck[targetIdx];
+      state.isAnimating = true;
+
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
+      if (opts.playFoley) foley.playShhh(state.edition === "24" ? tgtSp.id >= 19 : tgtSp.id >= 5);
+
+      if (opts.seekAudio && state.edition === "24") {
+        state.virtualTimeSec = tgtSp.start;
+        state.seekGuardUntil = performance.now() + 1400;
+        updateClock(state.virtualTimeSec);
+        clearTimeout(state.seekDebounceTimer);
+        state.seekDebounceTimer = setTimeout(() => {
+          if (state.hasExternalAudio && audioEl.readyState >= 1) {
+            try {
+              state.seekGuardUntil = performance.now() + 1400;
+              audioEl.currentTime = Math.min(tgtSp.start, Math.max(0, audioEl.duration - 0.25));
+            } catch (_) {}
+          }
+        }, 90);
+      }
+
+      preloadSpreadBitmap(tgtSp);
+      warmSurroundingBitmaps(targetIdx);
+
+      // Build ONLY incomingPlane; leave activePlane's already-decoded bitmap untouched!
+      incomingPlane.innerHTML = buildSpreadHTML(tgtSp);
+
+      spineShadow.classList.remove("spine-shadow-active");
+      void spineShadow.offsetWidth;
+      spineShadow.classList.add("spine-shadow-active");
+
+      if (forward) {
+        incomingPlane.className = "spread-plane curl-forward-in";
+        activePlane.className = "spread-plane curl-forward-out";
+      } else {
+        incomingPlane.className = "spread-plane curl-backward-in";
+        activePlane.className = "spread-plane curl-backward-out";
+      }
+
+      state.currentIndex = targetIdx;
+      syncUI();
+
+      // At end of 650ms curl, promote incomingPlane directly to activePlane WITHOUT re-assigning innerHTML!
+      state.finishCurlFn = () => {
+        incomingPlane.className = "spread-plane";
+        activePlane.className = "spread-plane hidden";
+        activePlane.innerHTML = "";
+        const prevActive = activePlane;
+        activePlane = incomingPlane;
+        incomingPlane = prevActive;
+        spineShadow.classList.remove("spine-shadow-active");
+        state.finishCurlFn = null;
+        state.isAnimating = false;
+      };
+      state.curlTimer = setTimeout(() => {
+        if (state.finishCurlFn) state.finishCurlFn();
+      }, 655);
+    }
+
+    function updateClock(sec) {
+      const total = (state.hasExternalAudio && audioEl.duration > 10) ? audioEl.duration : MASTER_DURATION_SEC;
+      clockBadge.textContent = `${fmtTime(sec)} / ${fmtTime(total)}`;
+      progressFill.style.width = `${Math.min(100, Math.max(0, (sec / total) * 100)).toFixed(2)}%`;
+    }
+
+    function findSpreadForTime(sec) {
+      for (let i = SPREADS_24.length - 1; i >= 1; i--) {
+        if (sec >= SPREADS_24[i].start) return i;
+      }
+      return 1;
+    }
+
+    function unlockIOSOnce() {
+      foley.unlock();
+      if (!state.audioPrimed && !state.hasExternalAudio) {
+        state.audioPrimed = true;
+        if (!audioEl.getAttribute("src")) {
+          audioEl.src = SILENT_WAV;
+          const p = audioEl.play();
+          if (p && p.then) p.then(() => { audioEl.pause(); audioEl.removeAttribute("src"); }).catch(() => {});
+        }
+      }
+    }
+    ["touchend", "mouseup", "click", "keydown"].forEach((ev) => window.addEventListener(ev, unlockIOSOnce, { once: true, passive: true }));
+
+    function setPlaying(play) {
+      if (play && state.edition !== "24") switchEdition("24");
+      state.isPlaying = play;
+      const btn = document.getElementById("btn-read-along");
+      document.getElementById("icon-play").classList.toggle("hidden", play);
+      document.getElementById("icon-pause").classList.toggle("hidden", !play);
+      btn.classList.toggle("active-pill", play);
+
+      if (play) {
+        requestBedsideWakeLock();
+        if (state.currentIndex === 0) goToSpread(1, { seekAudio: false, playFoley: true });
+        if (state.virtualTimeSec >= MASTER_DURATION_SEC - 1) {
+          state.virtualTimeSec = 0;
+          if (state.hasExternalAudio) audioEl.currentTime = 0;
+          goToSpread(1, { seekAudio: false, playFoley: true });
+        }
+        if (state.hasExternalAudio || audioEl.getAttribute("src")) {
+          audioEl.play().then(() => { state.hasExternalAudio = true; }).catch(() => {
+            showToast("Tap Read-Along once more to enable audio playback.");
+          });
+        }
+        state.lastTickTs = performance.now();
+        cancelAnimationFrame(state.rafId);
+        state.rafId = requestAnimationFrame(syncLoop);
+      } else {
+        releaseBedsideWakeLock();
+        try { audioEl.pause(); } catch (_) {}
+        cancelAnimationFrame(state.rafId);
+      }
+    }
+
+    function syncLoop(nowTs) {
+      if (!state.isPlaying) return;
+      const inSeekGuard = audioEl.seeking || nowTs < state.seekGuardUntil;
+      if (state.hasExternalAudio && !audioEl.paused) {
+        if (!inSeekGuard) state.virtualTimeSec = audioEl.currentTime;
+      } else if (!state.hasExternalAudio) {
+        const dt = Math.min(0.25, (nowTs - (state.lastTickTs || nowTs)) / 1000);
+        state.virtualTimeSec += dt;
+      }
+      state.lastTickTs = nowTs;
+      updateClock(state.virtualTimeSec);
+
+      if (!inSeekGuard) {
+        const expected = findSpreadForTime(state.virtualTimeSec);
+        if (expected !== state.currentIndex && !state.isAnimating) {
+          goToSpread(expected, { seekAudio: false, playFoley: true });
+        }
+      }
+
+      const dur = (state.hasExternalAudio && audioEl.duration > 10) ? audioEl.duration : MASTER_DURATION_SEC;
+      if (state.virtualTimeSec >= dur) {
+        setPlaying(false);
+        updateClock(dur);
+        if (state.autoDrift) openNightWatch();
+        return;
+      }
+      state.rafId = requestAnimationFrame(syncLoop);
+    }
+
+    audioEl.addEventListener("ended", () => {
+      setPlaying(false);
+      if (state.autoDrift) openNightWatch();
+    });
+
+    const touchLayer = document.getElementById("touch-layer");
+    let sx = null, sy = null, st = 0;
+    touchLayer.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; st = performance.now(); });
+    touchLayer.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy, dt = performance.now() - st;
+      sx = null;
+      if (state.tapLock) return;
+      if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        goToSpread(dx < -38 ? state.currentIndex + 1 : state.currentIndex - 1);
+        return;
+      }
+      if (dt < 550 && Math.abs(dx) < 18 && Math.abs(dy) < 18) {
+        if (state.edition === "24" && state.currentIndex === 0) {
+          setPlaying(true);
+          return;
+        }
+        const rect = touchLayer.getBoundingClientRect();
+        goToSpread(((e.clientX - rect.left) / rect.width) >= 0.32 ? state.currentIndex + 1 : state.currentIndex - 1);
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("caregiver-drawer").classList.contains("open")) return;
+      if (!document.getElementById("night-watch-screen").classList.contains("hidden")) return;
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goToSpread(state.currentIndex + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goToSpread(state.currentIndex - 1); }
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => goToSpread(state.currentIndex - 1));
+    document.getElementById("btn-next").addEventListener("click", () => goToSpread(state.currentIndex + 1));
+    document.getElementById("btn-read-along").addEventListener("click", () => setPlaying(!state.isPlaying));
+
+    document.getElementById("btn-shhh").addEventListener("click", (e) => {
+      foley.enabled = !foley.enabled;
+      e.currentTarget.classList.toggle("active-pill", foley.enabled);
+      if (foley.enabled) foley.playShhh(false);
+      showToast(foley.enabled ? "Cotton-rag 'Shhh' page foley ON" : "Page-turn foley muted");
+    });
+
+    document.getElementById("btn-autodrift").addEventListener("click", (e) => {
+      state.autoDrift = !state.autoDrift;
+      e.currentTarget.classList.toggle("active-pill", state.autoDrift);
+      syncUI();
+      showToast(state.autoDrift ? "Auto-Drift ON: 35% Act III ember dim + Night Watch at end" : "Auto-Drift OFF");
+    });
+
+    function switchEdition(mode) {
+      if (state.edition === mode) return;
+      if (state.isPlaying && mode === "6") setPlaying(false);
+      state.edition = mode;
+      state.currentIndex = 0;
+      document.getElementById("btn-mode-24").classList.toggle("active", mode === "24");
+      document.getElementById("btn-mode-6").classList.toggle("active", mode === "6");
+      document.getElementById("edition-pill").textContent = mode === "24" ? "24-Spread Audio" : "6-Spread Evening";
+      buildJumpGrid();
+      refreshActivePlane();
+      showToast(mode === "24" ? "Switched to 24-Spread Audio Edition (10:22)" : "Switched to 6-Spread Painted Evening Edition");
+    }
+
+    document.getElementById("btn-mode-24").addEventListener("click", () => switchEdition("24"));
+    document.getElementById("btn-mode-6").addEventListener("click", () => switchEdition("6"));
+
+    const drawer = document.getElementById("caregiver-drawer");
+    const openDrawer = () => { syncUI(); drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); };
+    const closeDrawer = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
+    document.getElementById("btn-drawer").addEventListener("click", openDrawer);
+    document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+
+    document.getElementById("input-audio-file").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      audioEl.src = URL.createObjectURL(f);
+      audioEl.load();
+      state.hasExternalAudio = true;
+      document.getElementById("audio-status-pill").textContent = f.name.length > 20 ? f.name.slice(0, 17) + "..." : f.name;
+      showToast(`Bound "${f.name}" to the 24-spread empirical timeline.`);
+    });
+
+    document.getElementById("btn-test-shhh").addEventListener("click", () => {
+      const prev = foley.enabled; foley.enabled = true; foley.playShhh(false); foley.enabled = prev;
+    });
+
+    const BATCH2_SLOTS = [15, 16, 17, 18, 19, 21, 22, 23];
+    const ALL18_SLOTS = [3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23];
+
+    document.getElementById("input-art-files").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let count = 0;
+      const unnumbered = files.every((f) => !/plate[-_ ]?0?[1-6]|spread[-_ ]?\d{1,2}|IMG_18(57|58|59|60|61|62)/i.test(f.name));
+      if (unnumbered && (files.length === 8 || files.length === 18)) {
+        const targetSlots = files.length === 8 ? BATCH2_SLOTS : ALL18_SLOTS;
+        files.forEach((f, idx) => {
+          state.spreadOverrides[targetSlots[idx]] = URL.createObjectURL(f);
+          count++;
+        });
+      } else {
+        files.forEach((f) => {
+          const url = URL.createObjectURL(f);
+          const imgMatch = f.name.match(/IMG_18(57|58|59|60|61|62)/i);
+          const plateMatch = f.name.match(/plate[-_ ]?0?([1-6])/i);
+          const spreadMatch = f.name.match(/spread[-_ ]?(\d{1,2})/i);
+          if (imgMatch) {
+            const map = { "57": 1, "58": 2, "59": 3, "60": 4, "61": 5, "62": 6 };
+            state.paintedPlates[map[imgMatch[1]]] = url; count++;
+          } else if (plateMatch) {
+            state.paintedPlates[Number(plateMatch[1])] = url; count++;
+          } else if (spreadMatch) {
+            const id = Number(spreadMatch[1]);
+            if (id >= 1 && id <= 24) { state.spreadOverrides[id] = url; count++; }
+          } else if (files.length === 1) {
+            const cur = getDeck()[state.currentIndex];
+            if (cur.plateSlot) state.paintedPlates[cur.plateSlot] = url;
+            else state.spreadOverrides[cur.id] = url;
+            count++;
+          }
+        });
+      }
+      buildJumpGrid();
+      refreshActivePlane();
+      showToast(`Hot-swapped ${count} illustration plate${count === 1 ? "" : "s"}.`);
+    });
+
+    document.getElementById("btn-copy-prompt").addEventListener("click", () => {
+      const sp = getDeck()[state.currentIndex];
+      const ta = document.createElement("textarea");
+      ta.value = sp.prompt || sp.text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("Spread prompt copied to clipboard."); } catch (_) {}
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById("toggle-tap-lock").addEventListener("change", (e) => {
+      state.tapLock = e.target.checked;
+      showToast(state.tapLock ? "Toddler Tap-Lock ON (use bottom arrows to turn)" : "Toddler Tap-Lock OFF");
+    });
+
+    document.getElementById("toggle-coreg-line").addEventListener("change", (e) => {
+      state.showCoReg = e.target.checked;
+      refreshActivePlane();
+    });
+
+    function buildJumpGrid() {
+      const grid = document.getElementById("spread-jump-grid");
+      grid.innerHTML = "";
+      getDeck().forEach((sp, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const hasPaint = Boolean(sp.plateSlot || (state.edition === "24" && state.spreadOverrides[sp.id]));
+        b.className = `jump-btn ${hasPaint ? 'has-paint' : ''} ${i === state.currentIndex ? 'current' : ''}`;
+        b.textContent = pad2(sp.id);
+        b.addEventListener("click", () => { closeDrawer(); goToSpread(i); });
+        grid.appendChild(b);
+      });
+    }
+
+    const nwScreen = document.getElementById("night-watch-screen");
+    let nwTimer = null;
+
+    function applyNWState(mode) {
+      const green = mode === "emerald";
+      const main = green ? "#2E8B57" : "#C82829";
+      const inner = green ? "#7CE0A6" : "#E85D4A";
+      const glass = green ? "#0D2B1B" : "#3B0B0C";
+      document.getElementById("nw-stop-core").setAttribute("stop-color", main);
+      document.getElementById("nw-stop-mid").setAttribute("stop-color", main);
+      document.getElementById("nw-glass-body").setAttribute("fill", glass);
+      document.getElementById("nw-lantern-coal").setAttribute("fill", main);
+      document.getElementById("nw-lantern-inner").setAttribute("fill", inner);
+      const h = document.getElementById("nw-status-heading");
+      const s = document.getElementById("nw-status-sub");
+      h.textContent = green ? "Green means morning cuddles!" : "Red means every bed in the den is resting.";
+      h.style.color = green ? "#8CD1A8" : "#D8955B";
+      s.textContent = green ? "You can bring your pillow and leap right up onto Baba's ledge." : "Baba's ledge is resting. The orchard is resting. Your cozy nest is resting.";
+      s.style.color = green ? "#5E9E79" : "#9C683E";
+    }
+
+    function tickNW() {
+      const now = new Date();
+      document.getElementById("nw-clock-readout").textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())} • Wake ${state.wakeTimeStr}`;
+      if (state.nwPreview) { applyNWState(state.nwPreview); return; }
+      const [wh, wm] = state.wakeTimeStr.split(":").map(Number);
+      const diff = ((now.getHours()*60 + now.getMinutes()) - (wh*60 + wm) + 1440) % 1440;
+      applyNWState(diff >= 0 && diff < 180 ? "emerald" : "ruby");
+    }
+
+    function openNightWatch() {
+      closeDrawer();
+      state.nwPreview = null;
+      nwScreen.classList.remove("hidden");
+      requestBedsideWakeLock();
+      tickNW();
+      clearInterval(nwTimer);
+      nwTimer = setInterval(tickNW, 5000);
+    }
+    function closeNightWatch() {
+      nwScreen.classList.add("hidden");
+      clearInterval(nwTimer);
+      if (!state.isPlaying) releaseBedsideWakeLock();
+    }
+
+    document.getElementById("btn-open-lantern").addEventListener("click", openNightWatch);
+    document.getElementById("btn-exit-lantern").addEventListener("click", closeNightWatch);
+    document.getElementById("wake-time-input").addEventListener("change", (e) => { state.wakeTimeStr = e.target.value || "07:00"; tickNW(); });
+    document.getElementById("btn-preview-ruby").addEventListener("click", () => { state.nwPreview = "ruby"; tickNW(); });
+    document.getElementById("btn-preview-emerald").addEventListener("click", () => { state.nwPreview = "emerald"; tickNW(); });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      buildJumpGrid();
+      refreshActivePlane();
+      updateClock(0);
+      initBundledAudio();
+      warmEntireDeckIdle();
+    });
+  </script>
+</body>
+</html>
